@@ -1,0 +1,124 @@
+/* ==========================================================================
+   GLOBAL DESIGN TOKENS & SITE CONFIGURATION
+   ==========================================================================
+   Think of this file as your site's visual ".env" file.
+   Any parameter you change here (base font size, colors, margins, radiuses)
+   will automatically update across the ENTIRE website — including Header,
+   Footer, Navigation, Home, About, and Blog Posts.
+   ========================================================================== */
+
+:root {
+
+    /* ----------------------------------------------------------------------
+       1. MASTER TYPOGRAPHY PARAMETER
+       ----------------------------------------------------------------------
+       Change ONLY --site-font-base to scale all text up or down proportionally
+       across the entire site while preserving mathematical harmony.
+       ---------------------------------------------------------------------- */
+    --site-font-base: 15px; /* <-- MASTER CONTROL: Change this single value (e.g. 15px, 16px, 18px) */
+
+    /* Modular Typographic Scale (Calculated automatically from base) */
+    --font-size-xs:      calc(var(--site-font-base) * 0.78); /* ~14px  — Pills, badges, tags, metadata */
+    --font-size-sm:      calc(var(--site-font-base) * 0.88); /* ~16px  — Secondary meta, buttons, small bullets */
+    --font-size-base:    calc(var(--site-font-base) * 1.00); /* ~18px  — Standard body text, descriptions */
+    --font-size-md:      calc(var(--site-font-base) * 1.15); /* ~20.7px — Lead intros, spotlight lead */
+    --font-size-lg:      calc(var(--site-font-base) * 1.30); /* ~23.4px — Subheadings, column titles */
+    --font-size-xl:      calc(var(--site-font-base) * 1.50); /* ~27px  — Card titles, degree header */
+    --font-size-2xl:     calc(var(--site-font-base) * 1.85); /* ~33.3px — Section titles, featured title */
+    --font-size-tagline: clamp(calc(var(--site-font-base) * 1.25), 2.5vw, calc(var(--site-font-base) * 1.6));
+    --font-size-hero:    clamp(calc(var(--site-font-base) * 2.6), 5vw, calc(var(--site-font-base) * 1.8));
+
+    /* Font Families */
+    --font-family-body:    var(--font-sans, Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif);
+    --font-family-heading: var(--font-serif, "EB Garamond", Georgia, Times, serif);
+    --font-family-mono:    var(--font-mono, "JetBrains Mono", Menlo, Consolas, monospace);
+
+    /* Font Weights */
+    --font-weight-regular:  400;
+    --font-weight-medium:   500;
+    --font-weight-semibold: 600;
+    --font-weight-bold:     700;
+
+
+    /* ----------------------------------------------------------------------
+       2. COLOR PALETTE (Warm Mocha, Cream & Sand System)
+       ---------------------------------------------------------------------- */
+    /* Backgrounds & Surfaces */
+    --color-bg-page:          #FAF6F0; /* Warm Cream: whole site background */
+    --color-surface:          #FFFFFF; /* Pure White: cards, modals, content boxes */
+    --color-surface-hover:    #FFF8F0; /* Soft warm hover */
+    --color-surface-elevated: #FFF3E8; /* Linen tint for spotlight & callouts */
+
+    /* Typography Colors */
+    --color-text-main:        #2A1F14; /* Espresso Dark: primary titles & body */
+    --color-text-secondary:   #5C4F42; /* Warm Stone: secondary body & bullets */
+    --color-text-muted:       #7A6B5D; /* Dusty Mocha: subheadings & descriptions */
+    --color-text-dim:         #9E9083; /* Subtle Sand: timestamps, placeholders */
+
+    /* Accents & Signals */
+    --color-accent-primary:   #C4653A; /* Burnt Sienna: primary CTAs, links, active tabs */
+    --color-accent-hover:     #A8522D; /* Deep Sienna: hover state */
+    --color-accent-warm:      #D4944C; /* Amber Honey: WIP status, active focus */
+    --color-accent-sage:      #5E8A6E; /* Olive Sage: core mastery, active status dot */
+    --color-accent-plum:      #8B6F82; /* Muted Mauve: simulation challenges, learning tier */
+
+    /* Borders & Dividers */
+    --color-border:           rgba(42, 31, 20, 0.10); /* Soft warm sand border */
+    --color-border-hover:     rgba(42, 31, 20, 0.22); /* Enhanced hover border */
+
+
+    /* ----------------------------------------------------------------------
+       3. SITE LAYOUT, MARGINS & SPACING
+       ---------------------------------------------------------------------- */
+    --site-container-max:    1600px;                      /* Max page width */
+    --site-gutter:           clamp(20px, 4vw, 48px);      /* Responsive side margins */
+    --site-radius-lg:        14px;                        /* Big cards & spotlights */
+    --site-radius-md:        10px;                        /* Medium panels & filters */
+    --site-radius-sm:        6px;                         /* Buttons & pills */
+
+    /* Shadows */
+    --shadow-soft-sm:        0 1px 3px rgba(42, 31, 20, 0.06);
+    --shadow-soft-md:        0 4px 16px rgba(42, 31, 20, 0.08);
+    --shadow-soft-lg:        0 8px 32px rgba(42, 31, 20, 0.12);
+}
+
+/* --------------------------------------------------------------------------
+   4. GLOBAL SITE HARMONY (Applies automatically to Header, Body & Footer)
+   -------------------------------------------------------------------------- */
+body {
+    background-color: var(--color-bg-page) !important;
+    color: var(--color-text-main);
+    font-family: var(--font-family-body);
+}
+
+.gh-viewport {
+    background-color: var(--color-bg-page) !important;
+}
+
+/* Header / Navigation bar harmony */
+.gh-navigation {
+    background-color: var(--color-bg-page) !important;
+    border-bottom: 1px solid var(--color-border) !important;
+}
+
+.gh-navigation-logo {
+    color: var(--color-text-main) !important;
+    font-family: var(--font-family-heading) !important;
+}
+
+.gh-navigation-menu a {
+    color: var(--color-text-secondary) !important;
+    font-weight: var(--font-weight-medium);
+}
+
+.gh-navigation-menu a:hover,
+.gh-navigation-menu a.nav-current {
+    color: var(--color-accent-primary) !important;
+}
+
+/* Footer harmony */
+.gh-footer {
+    background-color: var(--color-bg-page) !important;
+    color: var(--color-text-main) !important;
+    border-top: 1px solid var(--color-border) !important;
+}

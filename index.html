@@ -1,0 +1,3975 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shubham Vyas — Technical 3D Artist & Robotics Simulation</title>
+    <meta name="description" content="Technical 3D Artist transitioning into Physical AI — building simulation-ready OpenUSD assets, articulated robotics scenes, and 3D environments for NVIDIA Isaac Sim and MuJoCo.">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Shubham Vyas — Technical 3D Artist & Robotics Simulation">
+    <meta property="og:description" content="Technical 3D Artist transitioning into Physical AI — building simulation-ready OpenUSD assets, articulated robotics scenes, and 3D environments for NVIDIA Isaac Sim and MuJoCo.">
+    <meta property="og:image" content="./assets/images/profile.jpg">
+    <link rel="preload" as="font" type="font/woff2" href="./assets/fonts/inter-roman.woff2" crossorigin="anonymous">
+    <link rel="preload" as="font" type="font/woff2" href="./assets/fonts/eb-garamond-roman.woff2" crossorigin="anonymous">
+    <link rel="preload" as="font" type="font/woff2" href="./assets/fonts/eb-garamond-italic.woff2" crossorigin="anonymous">
+    <link rel="preload" as="font" type="font/woff2" href="./assets/fonts/jetbrains-mono-roman.woff2" crossorigin="anonymous">
+    <link rel="preload" as="font" type="font/woff2" href="./assets/fonts/jetbrains-mono-italic.woff2" crossorigin="anonymous">
+    <style>
+        @font-face {
+            font-family: "Inter";
+            font-style: normal;
+            font-weight: 100 900;
+            font-display: swap;
+            src: url("./assets/fonts/inter-roman.woff2") format("woff2");
+            unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+        }
+        @font-face {
+            font-family: "EB Garamond";
+            font-style: normal;
+            font-weight: 400 800;
+            font-display: swap;
+            src: url("./assets/fonts/eb-garamond-roman.woff2") format("woff2");
+            unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+        }
+        @font-face {
+            font-family: "EB Garamond";
+            font-style: italic;
+            font-weight: 400 800;
+            font-display: swap;
+            src: url("./assets/fonts/eb-garamond-italic.woff2") format("woff2");
+            unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+        }
+        @font-face {
+            font-family: "JetBrains Mono";
+            font-style: normal;
+            font-weight: 100 800;
+            font-display: swap;
+            src: url("./assets/fonts/jetbrains-mono-roman.woff2") format("woff2");
+            unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+        }
+        @font-face {
+            font-family: "JetBrains Mono";
+            font-style: italic;
+            font-weight: 100 800;
+            font-display: swap;
+            src: url("./assets/fonts/jetbrains-mono-italic.woff2") format("woff2");
+            unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+        }
+    </style>
+    <style>
+        :root {
+            --font-sans: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Oxygen", "Ubuntu", "Cantarell", "Fira Sans", "Droid Sans", "Helvetica Neue", sans-serif;
+            --font-serif: "EB Garamond", Georgia, Times, serif;
+            --font-mono: "JetBrains Mono", Menlo, Consolas, Monaco, "Liberation Mono", "Lucida Console", monospace;
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+
+        * {
+            margin: 0;
+        }
+
+        html {
+            font-size: 62.5%;
+        }
+
+        body {
+            font-size: 1.6rem;
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        img, picture, video, canvas, svg {
+            display: block;
+            height: auto;
+            max-width: 100%;
+        }
+
+        iframe {
+            display: block;
+        }
+
+        input, button, textarea, select {
+            font: inherit;
+        }
+
+        p, h1, h2, h3, h4, h5, h6 {
+            overflow-wrap: break-word;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            line-height: 1.2;
+        }
+
+        sub, sup {
+            line-height: 1;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+    </style>
+    <link rel="stylesheet" type="text/css" href="./assets/css/design-tokens.css">
+</head>
+<body>
+<main class="gh-main showcase-page" id="main-content">
+    <div class="sc-container">
+
+        
+        <header class="sc-hero" aria-label="Introduction and Summary">
+            <div class="sc-hero-grid">
+                
+                
+                <div class="sc-hero-text">
+                    
+                    
+                    <div class="sc-status-pill" role="status">
+                        <span class="sc-status-dot" aria-hidden="true"></span>
+                        <span>Active Focus: Physical AI &middot; Sim-Ready Assets &middot; NVIDIA Isaac Sim</span>
+                    </div>
+
+                    
+                    <div class="sc-hero-title-group">
+                        <span class="sc-hero-kicker">Technical 3D Artist &middot; Robotics Simulation</span>
+                        <h1 class="sc-hero-headline">
+                            Building Simulation-Ready 3D Assets &amp; Environments for Physical AI
+                        </h1>
+                    </div>
+
+                    
+                    <div class="sc-hero-lead">
+                        <p>
+                            I'm a 3D generalist transitioning full-time into Physical AI, combining a physics background with hands-on Blender experience in hard-surface modeling, Geometry Nodes, rigging, procedural shading, lighting, and 3D animation.
+                        </p>
+                        <p>
+                            Right now, I'm actively learning and building with OpenUSD, NVIDIA Isaac Sim/Lab, and MuJoCo&mdash;creating a CAD-to-SimReady articulated MicroDuck asset and solving Intrinsic's AI for Industry Challenge (AIC), where I'm currently working on synthetic data generation and 3D perception.
+                        </p>
+                    </div>
+
+                    
+                    
+
+                    
+                    <div class="sc-hero-actions">
+                        <a href="https://www.linkedin.com/in/shubham-vyas-0390a71a6" target="_blank" rel="noopener noreferrer" class="sc-btn sc-btn-primary">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 10.9v8.37H9.2V10.9H6.46M7.83 6.27a1.62 1.62 0 1 0 0 3.24 1.62 1.62 0 0 0 0-3.24Z"/></svg>
+                            Connect on LinkedIn
+                        </a>
+                        <a href="https://x.com/shbm_vyas" target="_blank" rel="noopener noreferrer" class="sc-btn sc-btn-outline sc-btn-icon" aria-label="Follow Shubham Vyas on X" title="X (@shbm_vyas)">
+                            <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                        </a>
+                        <a href="#projects" class="sc-btn sc-btn-outline">
+                            View Projects ↓
+                        </a>
+                    </div>
+
+                </div>
+
+                
+                <div class="sc-hero-visual">
+                    <div class="sc-profile-wrap">
+                        <div class="sc-portrait-frame">
+                            <img src="./assets/images/profile.jpg" alt="Shubham Vyas" class="sc-portrait-img" onerror="this.style.display='none'; var ph = this.parentElement.querySelector('.sc-portrait-placeholder'); if(ph) ph.style.display='flex';">
+                            <div class="sc-portrait-placeholder" style="display: none;" aria-hidden="true">
+                                <span class="sc-ph-icon">👤</span>
+                                <span class="sc-ph-title">Shubham Vyas</span>
+                                <span class="sc-ph-sub">profile.jpg</span>
+                            </div>
+                        </div>
+                        <div class="sc-profile-details">
+                            <div class="sc-profile-name-row">
+                                <span class="sc-profile-name">Shubham Vyas</span>
+                                <span class="sc-profile-age">28 years old</span>
+                            </div>
+                            <ul class="sc-profile-meta">
+                                <li>
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                                    <span>Noida, UP, India</span>
+                                </li>
+                                <li>
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                                    <a href="mailto:vyasfreelancer@gmail.com" class="sc-profile-email">vyasfreelancer@gmail.com</a>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </header>
+
+        
+        <section id="projects" class="sc-section sc-section-frame" aria-labelledby="heading-projects">
+            
+            <div class="sc-section-header">
+                <div>
+                    <h2 id="heading-projects" class="sc-section-title">Projects</h2>
+                    <p class="sc-section-sub">Select a category or click any project card to inspect details and demos</p>
+                </div>
+                
+                
+                <div class="sc-filter-bar" role="tablist" aria-label="Filter projects by category">
+                    <button class="sc-filter active" role="tab" aria-selected="true" data-filter="3d-animation">
+                        <span class="sc-filter-icon" aria-hidden="true">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2.5"/><path d="M10 9l5 3-5 3V9z"/></svg>
+                        </span> 3D Animation Videos <span class="sc-filter-count">4</span>
+                    </button>
+                    <button class="sc-filter" role="tab" aria-selected="false" data-filter="physical-ai">
+                        <span class="sc-filter-icon" aria-hidden="true">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 4V8"/><circle cx="12" cy="3" r="1.25" fill="currentColor"/><circle cx="9" cy="13.5" r="1.25" fill="currentColor"/><circle cx="15" cy="13.5" r="1.25" fill="currentColor"/><path d="M9.5 17H14.5"/><path d="M2 13H4"/><path d="M20 13H22"/></svg>
+                        </span> Physical AI &amp; Simulation <span class="sc-filter-count">2</span>
+                    </button>
+                    <button class="sc-filter" role="tab" aria-selected="false" data-filter="tooling">
+                        <span class="sc-filter-icon" aria-hidden="true">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+                        </span> Apps &amp; Tools <span class="sc-filter-count">1</span>
+                    </button>
+                </div>
+            </div>
+
+            
+            <div class="sc-grid" id="scProjectsGrid"></div>
+        </section>
+
+        
+        <section id="skills" class="sc-section sc-skills-section sc-section-frame" aria-labelledby="heading-skills">
+
+            <div class="sc-section-header">
+                <div>
+                    <h2 id="heading-skills" class="sc-section-title">Technical Foundations &amp; Skills</h2>
+                    <p class="sc-section-sub">Select a capability domain to inspect specific tools, workflows, and engineering foundations</p>
+                </div>
+            </div>
+
+            <div class="sc-skills-workbench" id="scSkillsWorkbench">
+
+                
+                <div class="sc-skill-tabs" role="tablist" aria-label="Skill categories">
+
+                    <button type="button"
+                            class="sc-skill-tab is-active"
+                            id="scSkillTab-3d-generalist"
+                            role="tab"
+                            aria-selected="true"
+                            aria-controls="scSkillPanel-3d-generalist"
+                            data-skill-tab="3d-generalist"
+                            tabindex="0">
+                        <span class="sc-skill-tab-top">
+                            <span class="sc-skill-tab-title">3D Generalist</span>
+                            <span class="sc-skill-tab-signal" aria-hidden="true">
+                                <svg class="sc-skill-tab-arrow" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+                            </span>
+                        </span>
+                        <span class="sc-skill-tab-sub">Blender Modeling, Geometry Nodes &amp; Rigging</span>
+                        <span class="sc-skill-tab-bridge" aria-hidden="true"></span>
+                    </button>
+
+                    <button type="button"
+                            class="sc-skill-tab"
+                            id="scSkillTab-physical-ai"
+                            role="tab"
+                            aria-selected="false"
+                            aria-controls="scSkillPanel-physical-ai"
+                            data-skill-tab="physical-ai"
+                            tabindex="-1">
+                        <span class="sc-skill-tab-badge">
+                            <span class="sc-skill-tab-badge-dot" aria-hidden="true"></span>
+                            Learning &amp; Building
+                        </span>
+                        <span class="sc-skill-tab-top">
+                            <span class="sc-skill-tab-title">Physical AI &amp; Robotics</span>
+                            <span class="sc-skill-tab-signal" aria-hidden="true">
+                                <svg class="sc-skill-tab-arrow" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+                            </span>
+                        </span>
+                        <span class="sc-skill-tab-sub">Isaac Sim, MuJoCo &amp; OpenUSD</span>
+                        <span class="sc-skill-tab-bridge" aria-hidden="true"></span>
+                    </button>
+
+                    <button type="button"
+                            class="sc-skill-tab"
+                            id="scSkillTab-physics-scripting"
+                            role="tab"
+                            aria-selected="false"
+                            aria-controls="scSkillPanel-physics-scripting"
+                            data-skill-tab="physics-scripting"
+                            tabindex="-1">
+                        <span class="sc-skill-tab-top">
+                            <span class="sc-skill-tab-title">Physics &amp; Scripting</span>
+                            <span class="sc-skill-tab-signal" aria-hidden="true">
+                                <svg class="sc-skill-tab-arrow" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+                            </span>
+                        </span>
+                        <span class="sc-skill-tab-sub">Mechanics, Python (bpy) &amp; Unity URP</span>
+                        <span class="sc-skill-tab-bridge" aria-hidden="true"></span>
+                    </button>
+
+                </div>
+
+                
+                <div class="sc-skill-stage is-first-tab-active" id="scSkillStage">
+
+                    
+                    <div class="sc-skill-panel is-active"
+                         id="scSkillPanel-3d-generalist"
+                         role="tabpanel"
+                         aria-labelledby="scSkillTab-3d-generalist">
+                        <div class="sc-skill-panel-head">
+                            <div>
+                                <h3 class="sc-skill-panel-title">3D Generalist</h3>
+                            </div>
+                            <div class="sc-skill-head-software" aria-label="3D Generalist software">
+                                <span class="sc-skill-sublabel">Software</span>
+                                <div class="sc-skill-software-row">
+                                    <span class="sc-tech sc-tech--software">Blender</span>
+                                    <span class="sc-tech sc-tech--software">DaVinci Resolve</span>
+                                    <span class="sc-tech sc-tech--software">Python</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="sc-skill-section-block">
+                            <span class="sc-skill-sublabel">Skills &amp; Capabilities</span>
+                            <div class="sc-skill-tags" aria-label="3D Generalist capabilities and workflows">
+                                <span class="sc-tech">Hard-Surface Modeling</span>
+                                <span class="sc-tech">Quad Topology</span>
+                                <span class="sc-tech">UV Unwrapping</span>
+                                <span class="sc-tech">Geometry Nodes</span>
+                                <span class="sc-tech">Basic Rigging</span>
+                                <span class="sc-tech">Weight Painting</span>
+                                <span class="sc-tech">Procedural Shading</span>
+                                <span class="sc-tech">Lighting &amp; Environment</span>
+                                <span class="sc-tech">3D Animation</span>
+                                <span class="sc-tech">Physics Simulations</span>
+                                <span class="sc-tech">Camera Motion</span>
+                            </div>
+                        </div>
+
+                        <div class="sc-skill-points-wrap">
+                            <span class="sc-skill-sublabel">Applied Context</span>
+                            <ul class="sc-skill-points">
+                                <li>Building hard-surface 3D models, custom scenes, procedural shaders, lighting setups, and camera-driven animations in Blender from conceptual references or client assets.</li>
+                                <li>Delivering end-to-end 3D product visualizations and multi-shot explainer videos—combining client textures, script, or audio through final edit in DaVinci Resolve.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    
+                    <div class="sc-skill-panel"
+                         id="scSkillPanel-physical-ai"
+                         role="tabpanel"
+                         aria-labelledby="scSkillTab-physical-ai"
+                         hidden>
+                        <div class="sc-skill-panel-head">
+                            <div>
+                                <h3 class="sc-skill-panel-title">Physical AI &amp; Robotics Simulation</h3>
+                            </div>
+                            <div class="sc-skill-head-software" aria-label="Physical AI and Robotics active stack">
+                                <span class="sc-skill-sublabel">ACTIVE STACK</span>
+                                <div class="sc-skill-software-row">
+                                    <span class="sc-tech sc-tech--software">NVIDIA Isaac Sim</span>
+                                    <span class="sc-tech sc-tech--software">NVIDIA Isaac Lab</span>
+                                    <span class="sc-tech sc-tech--software">MuJoCo</span>
+                                    <span class="sc-tech sc-tech--software">OpenUSD</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="sc-skill-section-block">
+                            <span class="sc-skill-sublabel">CURRENT FOCUS</span>
+                            <div class="sc-skill-tags" aria-label="Physical AI and Robotics current focus">
+                                <span class="sc-tech">OpenUSD Hierarchies</span>
+                                <span class="sc-tech">Synthetic Data Generation</span>
+                                <span class="sc-tech">SimReady Assets</span>
+                                <span class="sc-tech">CAD to Sim Articulated Assets</span>
+                            </div>
+                        </div>
+
+                        <div class="sc-skill-points-wrap">
+                            <span class="sc-skill-sublabel">ACTIVE BUILDS</span>
+                            <ul class="sc-skill-points">
+                                <li>Authoring articulated industrial OpenUSD assets with pxr physics schemas, collision geometry, and drive tuning&mdash;validated via NVIDIA's simready-validate CLI.</li>
+                                <li>Running cloud GPU simulation labs in Isaac Sim and building a MicroDuck verification harness to test physics parity between Isaac Lab and MuJoCo.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    
+                    <div class="sc-skill-panel"
+                         id="scSkillPanel-physics-scripting"
+                         role="tabpanel"
+                         aria-labelledby="scSkillTab-physics-scripting"
+                         hidden>
+                        <div class="sc-skill-panel-head">
+                            <div>
+                                <h3 class="sc-skill-panel-title">Physics &amp; Scripting Foundations</h3>
+                            </div>
+                            <div class="sc-skill-head-software" aria-label="Physics and Scripting software">
+                                <span class="sc-skill-sublabel">Software</span>
+                                <div class="sc-skill-software-row">
+                                    <span class="sc-tech sc-tech--software">Python (bpy)</span>
+                                    <span class="sc-tech sc-tech--software">Unity URP</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="sc-skill-section-block">
+                            <span class="sc-skill-sublabel">Skills &amp; Capabilities</span>
+                            <div class="sc-skill-tags" aria-label="Physics and Scripting capabilities">
+                                <span class="sc-tech">Classical Mechanics</span>
+                                <span class="sc-tech">Kinematics &amp; Vectors</span>
+                                <span class="sc-tech">Coordinate Systems</span>
+                                <span class="sc-tech">Python Scripting</span>
+                                <span class="sc-tech">Interactive 3D</span>
+                            </div>
+                        </div>
+
+                        <div class="sc-skill-points-wrap">
+                            <span class="sc-skill-sublabel">Applied Context</span>
+                            <ul class="sc-skill-points">
+                                <li>Applying practical mechanics, kinematics, and coordinate-system math from a B.Sc. Physics background to 3D rigging and simulation.</li>
+                                <li>Writing basic Python (bpy) scripts in Blender and building an interactive 3D vehicle visualization demo in Unity URP.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        
+        <section id="education" class="sc-section sc-education-section sc-section-frame" aria-labelledby="heading-edu">
+            <div class="sc-section-header">
+                <div>
+                    <h2 id="heading-edu" class="sc-section-title">Background &amp; Timeline</h2>
+                    <p class="sc-section-sub">Education, freelance work, and full-time focus on Physical AI</p>
+                </div>
+            </div>
+
+            <ol class="sc-timeline">
+                <li class="sc-timeline-item">
+                    <span class="sc-timeline-dot" aria-hidden="true"></span>
+                    <div class="sc-timeline-card">
+                        <div class="sc-timeline-icon" aria-hidden="true">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10L12 5L2 10L12 15L22 10Z"/><path d="M6 12.5V17.5C6 19.5 8.7 21 12 21C15.3 21 18 19.5 18 17.5V12.5"/><path d="M22 10V16"/></svg>
+                        </div>
+                        <div class="sc-timeline-body">
+                            <div class="sc-timeline-head">
+                                <div class="sc-timeline-role">
+                                    <h3 class="sc-timeline-title">Bachelor of Science in Physics (Major)</h3>
+                                    <span class="sc-timeline-org">Indira Gandhi National Open University (IGNOU)</span>
+                                </div>
+                                <span class="sc-timeline-period">2017 &ndash; 2021</span>
+                            </div>
+                            <p class="sc-timeline-desc">
+                                Foundational study in classical mechanics, vector math, kinematics, and coordinate systems.
+                            </p>
+                        </div>
+                    </div>
+                </li>
+
+                <li class="sc-timeline-item">
+                    <span class="sc-timeline-dot" aria-hidden="true"></span>
+                    <div class="sc-timeline-card">
+                        <div class="sc-timeline-icon" aria-hidden="true">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1.5" fill="currentColor"/><ellipse cx="12" cy="12" rx="9.5" ry="4" transform="rotate(45 12 12)"/><ellipse cx="12" cy="12" rx="9.5" ry="4" transform="rotate(-45 12 12)"/></svg>
+                        </div>
+                        <div class="sc-timeline-body">
+                            <div class="sc-timeline-head">
+                                <div class="sc-timeline-role">
+                                    <h3 class="sc-timeline-title">Online Physics &amp; Math Tutor</h3>
+                                    <span class="sc-timeline-org">Course Hero &middot; Freelance</span>
+                                </div>
+                                <span class="sc-timeline-period">2021 &ndash; 2023</span>
+                            </div>
+                            <p class="sc-timeline-desc">
+                                Solved physics and math problems and taught students online on Course Hero.
+                            </p>
+                        </div>
+                    </div>
+                </li>
+
+                <li class="sc-timeline-item">
+                    <span class="sc-timeline-dot" aria-hidden="true"></span>
+                    <div class="sc-timeline-card">
+                        <div class="sc-timeline-icon" aria-hidden="true">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5L20.5 7.25V16.75L12 21.5L3.5 16.75V7.25L12 2.5Z"/><path d="M12 21.5V12"/><path d="M20.5 7.25L12 12L3.5 7.25"/></svg>
+                        </div>
+                        <div class="sc-timeline-body">
+                            <div class="sc-timeline-head">
+                                <div class="sc-timeline-role">
+                                    <h3 class="sc-timeline-title">3D Generalist &amp; Blender Instructor</h3>
+                                    <span class="sc-timeline-org">Freelance</span>
+                                </div>
+                                <span class="sc-timeline-period">2023 &ndash; Dec 2025</span>
+                            </div>
+                            <p class="sc-timeline-desc">
+                                Taught Blender 3D to college students alongside freelance client work in modeling, rigging, shading, and animation.
+                            </p>
+                        </div>
+                    </div>
+                </li>
+
+                <li class="sc-timeline-item is-active">
+                    <span class="sc-timeline-dot" aria-hidden="true"></span>
+                    <div class="sc-timeline-card">
+                        <div class="sc-timeline-icon" aria-hidden="true">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 4V8"/><circle cx="12" cy="3" r="1.25" fill="currentColor"/><circle cx="9" cy="13.5" r="1.25" fill="currentColor"/><circle cx="15" cy="13.5" r="1.25" fill="currentColor"/><path d="M9.5 17H14.5"/><path d="M2 13H4"/><path d="M20 13H22"/></svg>
+                        </div>
+                        <div class="sc-timeline-body">
+                            <div class="sc-timeline-head">
+                                <div class="sc-timeline-role">
+                                    <h3 class="sc-timeline-title">Exploring Physical AI &amp; Robotics</h3>
+                                    <span class="sc-timeline-org">Active Transition</span>
+                                </div>
+                                <span class="sc-timeline-period">Dec 2025 &ndash; Present</span>
+                            </div>
+                            <p class="sc-timeline-desc">
+                                Stepped away from freelance work to focus full-time on exploring, learning, and building in Physical AI.
+                            </p>
+                        </div>
+                    </div>
+                </li>
+            </ol>
+        </section>
+
+        
+        <section id="contact" class="sc-section sc-connect sc-section-frame" aria-labelledby="heading-connect">
+            <div class="sc-connect-inner">
+                <h2 id="heading-connect">Interested in collaborating or discussing Physical AI?</h2>
+                <p>Always open to conversations around robot simulation, sim-ready USD asset pipelines, and Physical AI engineering.</p>
+                <div class="sc-connect-actions">
+                    <a href="https://www.linkedin.com/in/shubham-vyas-0390a71a6" target="_blank" rel="noopener noreferrer" class="sc-btn sc-btn-primary">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 10.9v8.37H9.2V10.9H6.46M7.83 6.27a1.62 1.62 0 1 0 0 3.24 1.62 1.62 0 0 0 0-3.24Z"/></svg>
+                        Connect on LinkedIn &rarr;
+                    </a>
+                    <a href="https://x.com/shbm_vyas" target="_blank" rel="noopener noreferrer" class="sc-btn sc-btn-outline">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                        Follow on X
+                    </a>
+                </div>
+            </div>
+        </section>
+
+    </div>
+</main>
+
+
+<div id="scProjectModal" class="sc-modal sc-pmodal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="scPModalTitle">
+    <div class="sc-modal-backdrop" data-pmodal-close></div>
+    <div class="sc-pmodal-dialog" role="document">
+        <header class="sc-pmodal-header">
+            <div class="sc-pmodal-head-content">
+                <h2 id="scPModalTitle" class="sc-pmodal-title"></h2>
+                <div class="sc-pmodal-overview" id="scPModalOverview" hidden></div>
+            </div>
+            <button type="button" class="sc-pmodal-close" aria-label="Close project details" data-pmodal-close>&times;</button>
+        </header>
+
+        <div class="sc-pmodal-body" id="scPModalBody" tabindex="0">
+            <div class="sc-pmodal-meta" id="scPModalMeta" hidden></div>
+            <div class="sc-pmodal-workspace">
+                <div class="sc-pmodal-col-left" id="scPModalColLeft">
+                    <div class="sc-pmodal-media" id="scPModalMedia" hidden></div>
+                </div>
+                <div class="sc-pmodal-col-right" id="scPModalColRight">
+                    <div class="sc-pmodal-sections" id="scPModalSections"></div>
+                    <div class="sc-pmodal-tech-wrap" id="scPModalTechWrap" hidden>
+                        <h3 class="sc-detail-label">Tools &amp; Technologies</h3>
+                        <div class="sc-tech-row sc-pmodal-tech" id="scPModalTech"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <footer class="sc-pmodal-footer">
+            <div class="sc-pmodal-actions" id="scPModalActions"></div>
+            <div class="sc-pmodal-nav" id="scPModalNav" hidden>
+                <button type="button" class="sc-pmodal-nav-btn" id="scPModalPrev" aria-label="Previous project">&larr; Prev</button>
+                <span class="sc-pmodal-counter" id="scPModalCounter"></span>
+                <button type="button" class="sc-pmodal-nav-btn" id="scPModalNext" aria-label="Next project">Next &rarr;</button>
+            </div>
+        </footer>
+    </div>
+</div>
+
+
+<div id="scVideoModal" class="sc-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Video demonstration">
+    <div class="sc-modal-backdrop"></div>
+    <div class="sc-modal-body">
+        <button type="button" class="sc-modal-close" aria-label="Close video modal">&times;</button>
+        <div class="sc-modal-frame">
+            <iframe id="scVideoIframe" src="" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen title="Video preview"></iframe>
+        </div>
+    </div>
+</div>
+
+
+<style>
+/* ---------- TOKEN MAPPING ---------- */
+.showcase-page,
+.sc-modal {
+    --sc-bg:               var(--color-bg-page);
+    --sc-surface:          var(--color-surface);
+    --sc-surface-hover:    var(--color-surface-hover);
+    --sc-surface-elevated: var(--color-surface-elevated);
+    --sc-text:             var(--color-text-main);
+    --sc-text-secondary:   var(--color-text-secondary);
+    --sc-text-muted:       var(--color-text-muted);
+    --sc-text-dim:         var(--color-text-dim);
+    --sc-accent:           var(--color-accent-primary);
+    --sc-accent-hover:     var(--color-accent-hover);
+    --sc-accent-warm:      var(--color-accent-warm);
+    --sc-accent-sage:      var(--color-accent-sage);
+    --sc-accent-plum:      var(--color-accent-plum);
+    --sc-border:           var(--color-border);
+    --sc-border-hover:     var(--color-border-hover);
+    --sc-shadow-sm:        var(--shadow-soft-sm);
+    --sc-shadow-md:        var(--shadow-soft-md);
+    --sc-shadow-lg:        var(--shadow-soft-lg);
+    --sc-radius:           var(--site-radius-lg);
+    --sc-radius-sm:        var(--site-radius-sm);
+    --sc-font-body:        var(--font-family-body);
+    --sc-font-heading:     var(--font-family-heading);
+    --sc-font-mono:        var(--font-family-mono);
+
+    /* Modular typographic scale */
+    --sc-text-xs:          var(--font-size-xs);
+    --sc-text-sm:          var(--font-size-sm);
+    --sc-text-base:        var(--font-size-base);
+    --sc-text-md:          var(--font-size-md);
+    --sc-text-lg:          var(--font-size-lg);
+    --sc-text-xl:          var(--font-size-xl);
+    --sc-text-2xl:         var(--font-size-2xl);
+    --sc-text-tagline:     var(--font-size-tagline);
+    --sc-text-hero:        var(--font-size-hero);
+}
+
+/* Base Page Setup */
+.showcase-page {
+    background-color: var(--sc-bg) !important;
+    color: var(--sc-text);
+    font-family: var(--sc-font-body);
+    font-size: var(--sc-text-base);
+    line-height: 1.7;
+    padding: 0 0 6rem;
+    min-height: 100vh;
+}
+
+.sc-container {
+    max-width: var(--site-container-max);
+    margin: 0 auto;
+    padding: 0 var(--site-gutter);
+}
+
+.sc-section {
+    margin-bottom: 4rem;
+}
+
+/* ---------- 1. HERO SECTION ---------- */
+.sc-hero {
+    padding: 3.5rem 0 3rem;
+    border-bottom: 1px solid var(--sc-border);
+    margin-bottom: 2.5rem;
+}
+
+.sc-hero-grid {
+    display: grid;
+    grid-template-columns: 1.25fr 0.85fr;
+    gap: 4rem;
+    align-items: center;
+}
+
+.sc-hero-text {
+    display: flex;
+    flex-direction: column;
+}
+
+.sc-status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    background: rgba(94, 138, 110, 0.12);
+    border: 1px solid rgba(94, 138, 110, 0.32);
+    padding: 0.4rem 1.05rem;
+    border-radius: 9999px;
+    font-size: var(--sc-text-s);
+    font-weight: 500;
+    color: var(--sc-accent-sage);
+    margin-bottom: 1.5rem;
+    font-family: var(--sc-font-mono);
+    width: fit-content;
+}
+
+.sc-status-dot {
+    width: 8px;
+    height: 8px;
+    background-color: var(--sc-accent-sage);
+    border-radius: 50%;
+    box-shadow: 0 0 8px var(--sc-accent-sage);
+    animation: sc-pulse 2s infinite ease-in-out;
+}
+
+@keyframes sc-pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.35; transform: scale(0.8); }
+}
+
+.sc-hero-title-group {
+    margin-bottom: 1.25rem;
+}
+
+.sc-hero-kicker {
+    font-family: var(--sc-font-mono);
+    font-size: var(--sc-text-md);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--sc-accent);
+    display: block;
+    margin-bottom: 0.5rem;
+}
+
+.sc-hero-headline {
+    font-family: var(--sc-font-heading);
+    font-size: var(--sc-text-hero);
+    font-weight: 700;
+    color: var(--sc-text);
+    margin: 0;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+}
+
+.sc-hero-lead {
+    font-size: var(--sc-text-md);
+    color: var(--sc-text-secondary);
+    margin: 0 0 2rem;
+    line-height: 1.65;
+}
+
+.sc-hero-lead p {
+    margin: 0 0 0.85rem;
+}
+
+.sc-hero-lead p:last-child {
+    margin-bottom: 0;
+}
+
+.sc-hero-lead strong {
+    color: var(--sc-text);
+}
+
+.sc-signals {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+    margin-bottom: 2.25rem;
+}
+
+.sc-signal {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: var(--sc-surface);
+    border: 1px solid var(--sc-border);
+    padding: 0.45rem 0.95rem;
+    border-radius: var(--sc-radius-sm);
+    font-size: var(--sc-text-sm);
+    color: var(--sc-text-secondary);
+    box-shadow: var(--sc-shadow-sm);
+}
+
+.sc-hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: stretch;
+    gap: 1rem;
+}
+
+/* ---------- HERO PORTRAIT & PROFILE DETAILS ---------- */
+.sc-hero-visual {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.sc-profile-wrap {
+    width: 100%;
+    max-width: 340px;
+    display: flex;
+    flex-direction: column;
+}
+
+.sc-portrait-frame {
+    position: relative;
+    width: 100%;
+    border-radius: var(--sc-radius);
+    overflow: hidden;
+    background-color: transparent;
+}
+
+.sc-portrait-img {
+    width: 100%;
+    height: auto;
+    max-height: 365px;
+    object-fit: cover;
+    display: block;
+    border-radius: var(--sc-radius);
+}
+
+.sc-portrait-placeholder {
+    aspect-ratio: 4 / 5;
+    width: 100%;
+    background: var(--sc-surface);
+    border: 2px dashed var(--sc-border);
+    border-radius: var(--sc-radius);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 2rem;
+    gap: 0.5rem;
+}
+
+.sc-profile-details {
+    margin-top: 14px;
+    padding: 0 2px;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.sc-profile-name-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--sc-border);
+}
+
+.sc-profile-name {
+    font-family: var(--sc-font-heading);
+    font-size: var(--sc-text-xl);
+    font-weight: 700;
+    color: var(--sc-text);
+    line-height: 1.2;
+}
+
+.sc-profile-age {
+    font-family: var(--sc-font-mono);
+    font-size: var(--sc-text-xs);
+    color: var(--sc-text-muted);
+    white-space: nowrap;
+}
+
+.sc-profile-meta {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.sc-profile-meta li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: var(--sc-text-sm);
+    color: var(--sc-text-secondary);
+    line-height: 1.4;
+}
+
+.sc-profile-meta svg {
+    flex-shrink: 0;
+    color: var(--sc-accent);
+    opacity: 0.85;
+}
+
+.sc-profile-email {
+    color: var(--sc-text-secondary);
+    text-decoration: none;
+    word-break: break-word;
+    transition: color 0.15s ease;
+}
+
+.sc-profile-email:hover {
+    color: var(--sc-accent);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+
+.sc-profile-email:focus-visible {
+    outline: 2px solid var(--sc-accent);
+    outline-offset: 2px;
+    border-radius: 3px;
+}
+
+/* ---------- SECTION BOUNDING FRAMES ---------- */
+.sc-section-frame {
+    background: rgba(255, 255, 255, 0.6);
+    border: 1px solid rgba(42, 31, 20, 0.08);
+    border-radius: var(--sc-radius);
+    padding: clamp(2rem, 3.5vw, 3.25rem);
+    margin-bottom: 3.5rem;
+    box-shadow: 0 4px 20px rgba(42, 31, 20, 0.025);
+    transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.sc-section-frame:hover {
+    border-color: rgba(42, 31, 20, 0.12);
+    box-shadow: 0 6px 24px rgba(42, 31, 20, 0.04);
+}
+
+/* ---------- BUTTONS ---------- */
+.sc-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.7rem 1.45rem;
+    border-radius: var(--sc-radius-sm);
+    font-size: var(--sc-text-base);
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.2s ease;
+    cursor: pointer;
+    border: none;
+}
+
+.sc-btn:focus-visible {
+    outline: 2px solid var(--sc-accent);
+    outline-offset: 2px;
+}
+
+.sc-btn-primary {
+    background-color: var(--sc-accent);
+    color: #fff !important;
+}
+
+.sc-btn-primary:hover {
+    background-color: var(--sc-accent-hover);
+    transform: translateY(-1px);
+    box-shadow: var(--sc-shadow-md);
+}
+
+.sc-btn-outline {
+    background: transparent;
+    color: var(--sc-text);
+    border: 1.5px solid var(--sc-border-hover);
+}
+
+.sc-btn-outline:hover {
+    border-color: var(--sc-accent);
+    color: var(--sc-accent);
+}
+
+.sc-btn-icon {
+    padding: 0.7rem 0.95rem;
+    justify-content: center;
+}
+
+.sc-detail-label {
+    font-size: var(--sc-text-xs);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--sc-accent);
+    margin: 0 0 0.75rem;
+    font-family: var(--sc-font-mono);
+    font-weight: 600;
+}
+
+.sc-bullets {
+    padding-left: 1.3rem;
+    margin: 0 0 1.5rem;
+    color: var(--sc-text-secondary);
+    font-size: var(--sc-text-base);
+}
+
+.sc-bullets li {
+    margin-bottom: 0.6rem;
+}
+
+.sc-bullets-sm {
+    font-size: var(--sc-text-sm);
+}
+
+.sc-tech-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.sc-tech {
+    background: var(--sc-surface-elevated);
+    border: 1px solid var(--sc-border);
+    padding: 0.3rem 0.7rem;
+    border-radius: 5px;
+    font-size: var(--sc-text-xs);
+    color: var(--sc-text-muted);
+    font-family: var(--sc-font-mono);
+}
+
+/* ---------- 2. PROJECTS GRID & FILTERS ---------- */
+.sc-section-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.sc-section-title {
+    font-family: var(--sc-font-heading);
+    font-size: var(--sc-text-2xl);
+    font-weight: 700;
+    color: var(--sc-text);
+    margin: 0 0 0.35rem;
+    letter-spacing: -0.01em;
+}
+
+.sc-section-sub {
+    font-size: var(--sc-text-base);
+    color: var(--sc-text-muted);
+    margin: 0;
+}
+
+.sc-filter-bar {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+    background: var(--sc-surface-elevated);
+    padding: 0.45rem;
+    border-radius: 9999px;
+    border: 1px solid var(--sc-border);
+    box-shadow: var(--sc-shadow-sm);
+}
+
+.sc-filter {
+    background: transparent;
+    border: 1px solid transparent;
+    color: var(--sc-text-secondary);
+    padding: 0.65rem 1.35rem;
+    border-radius: 9999px;
+    font-size: var(--sc-text-base);
+    font-weight: 600;
+    font-family: inherit;
+    cursor: pointer;
+    transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    outline: none;
+    user-select: none;
+    white-space: nowrap;
+}
+
+.sc-filter-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    opacity: 0.85;
+    line-height: 1;
+}
+
+.sc-filter.active .sc-filter-icon,
+.sc-filter:hover .sc-filter-icon {
+    opacity: 1;
+}
+
+.sc-filter:hover {
+    color: var(--sc-accent);
+    background: rgba(255, 255, 255, 0.7);
+    transform: translateY(-1px);
+}
+
+.sc-filter:focus-visible {
+    outline: 2px solid var(--sc-accent);
+    outline-offset: 2px;
+}
+
+.sc-filter.active {
+    background: var(--sc-surface);
+    color: var(--sc-accent);
+    border-color: rgba(196, 101, 58, 0.3);
+    font-weight: 700;
+    box-shadow: 0 3px 10px rgba(42, 31, 20, 0.08);
+    transform: translateY(-1px);
+}
+
+.sc-filter-count {
+    font-size: var(--sc-text-xs);
+    padding: 0.15rem 0.55rem;
+    border-radius: 9999px;
+    background: rgba(42, 31, 20, 0.07);
+    color: var(--sc-text-secondary);
+    font-weight: 600;
+    font-family: var(--sc-font-mono);
+}
+
+.sc-filter.active .sc-filter-count {
+    background: rgba(196, 101, 58, 0.12);
+    color: var(--sc-accent);
+}
+
+/* Badges */
+.sc-badge {
+    display: inline-flex;
+    align-items: center;
+    font-size: var(--sc-text-xs);
+    font-weight: 600;
+    padding: 0.25rem 0.6rem;
+    border-radius: 5px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    font-family: var(--sc-font-mono);
+}
+
+.sc-badge-featured  { background: rgba(196,101,58,0.1); color: var(--sc-accent); border: 1px solid rgba(196,101,58,0.25); }
+.sc-badge-wip {
+    gap: 0.45rem;
+    padding: 0.28rem 0.78rem;
+    border-radius: 9999px;
+    background: rgba(94, 138, 110, 0.12);
+    color: var(--sc-accent-sage);
+    border: 1px solid rgba(94, 138, 110, 0.32);
+}
+
+.sc-status-dot--wip {
+    width: 7px;
+    height: 7px;
+    flex-shrink: 0;
+}
+.sc-badge-challenge { background: rgba(139,111,130,0.12); color: var(--sc-accent-plum); border: 1px solid rgba(139,111,130,0.25); }
+.sc-badge-concept   { background: rgba(42,31,20,0.06); color: var(--sc-text-muted); border: 1px solid var(--sc-border); }
+.sc-badge-idea      { background: rgba(42,31,20,0.06); color: var(--sc-text-dim); }
+.sc-badge-prod      { background: rgba(94,138,110,0.1); color: var(--sc-accent-sage); border: 1px solid rgba(94,138,110,0.25); }
+.sc-badge-views, .sc-badge-client, .sc-badge-app, .sc-badge-interactive { background: rgba(42,31,20,0.06); color: var(--sc-text-muted); }
+
+/* Grid of Project Cards */
+.sc-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: 1.75rem;
+}
+
+.sc-card {
+    position: relative;
+    background: var(--sc-surface);
+    border: 1px solid var(--sc-border);
+    border-radius: var(--sc-radius);
+    padding: 1.75rem;
+    display: flex;
+    flex-direction: column;
+    box-shadow: var(--sc-shadow-sm);
+    cursor: pointer;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.sc-card:hover {
+    border-color: var(--sc-border-hover);
+    box-shadow: var(--sc-shadow-md);
+    transform: translateY(-3px);
+}
+
+.sc-card:has(.sc-card-open-trigger:focus-visible) {
+    outline: 2px solid var(--sc-accent);
+    outline-offset: 2px;
+}
+
+.sc-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 0.75rem;
+}
+
+.sc-card-title {
+    font-family: var(--sc-font-heading);
+    font-size: var(--sc-text-xl);
+    font-weight: 700;
+    color: var(--sc-text);
+    margin: 0 0 0.65rem;
+    line-height: 1.3;
+}
+
+.sc-card-open-trigger {
+    background: transparent;
+    border: none;
+    padding: 0;
+    margin: 0;
+    font: inherit;
+    color: inherit;
+    text-align: left;
+    cursor: pointer;
+    transition: color 0.15s ease;
+}
+
+.sc-card-open-trigger:focus-visible {
+    outline: none;
+}
+
+/* Stretched interactive hit-target so clicking anywhere on the card opens its detail modal */
+.sc-card-open-trigger::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    border-radius: inherit;
+}
+
+.sc-card:hover .sc-card-open-trigger {
+    color: var(--sc-accent);
+}
+
+.sc-card-desc {
+    font-size: var(--sc-text-base);
+    color: var(--sc-text-muted);
+    margin: 0 0 1.25rem;
+    line-height: 1.6;
+}
+
+.sc-card .sc-tech-row {
+    margin-bottom: 1.35rem;
+}
+
+.sc-card-foot {
+    margin-top: auto;
+    padding-top: 1.15rem;
+    border-top: 1px solid var(--sc-border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+}
+
+.sc-card-foot .sc-link-btn,
+.sc-card-foot .sc-link-btn-sub {
+    position: relative;
+    z-index: 2;
+}
+
+/* Card Video Thumbnail */
+.sc-card-thumb {
+    position: relative;
+    z-index: 2;
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    margin-bottom: 1.2rem;
+    padding: 0;
+    border: 1px solid var(--sc-border);
+    border-radius: var(--site-radius-md, 10px);
+    overflow: hidden;
+    background: #1a140f;
+    cursor: pointer;
+    box-shadow: var(--sc-shadow-sm);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.sc-card-thumb:hover {
+    border-color: var(--sc-accent);
+    box-shadow: var(--sc-shadow-md);
+}
+
+.sc-card-thumb:focus-visible {
+    outline: 2px solid var(--sc-accent);
+    outline-offset: 2px;
+}
+
+.sc-card-thumb img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.28s ease;
+}
+
+.sc-card-thumb:hover img {
+    transform: scale(1.04);
+}
+
+.sc-card-thumb::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(26, 20, 15, 0.45) 0%, rgba(26, 20, 15, 0.08) 55%, rgba(26, 20, 15, 0.14) 100%);
+    pointer-events: none;
+    transition: opacity 0.2s ease;
+}
+
+.sc-card-thumb-play {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 1;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.94);
+    color: var(--sc-accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.28);
+    transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+
+.sc-card-thumb:hover .sc-card-thumb-play {
+    transform: translate(-50%, -50%) scale(1.08);
+    background: var(--sc-accent);
+    color: #fff;
+}
+
+.sc-card-thumb-count {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    z-index: 1;
+    padding: 0.18rem 0.5rem;
+    border-radius: 9999px;
+    background: rgba(26, 20, 15, 0.78);
+    color: #fff;
+    font-family: var(--sc-font-mono);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    pointer-events: none;
+}
+
+.sc-card-thumb-placeholder {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    margin-bottom: 1.2rem;
+    border-radius: var(--site-radius-md, 10px);
+    border: 1px dashed rgba(42, 31, 20, 0.18);
+    background: var(--sc-surface-elevated);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    padding: 1rem;
+    text-align: center;
+    color: var(--sc-text-muted);
+}
+
+.sc-card-thumb-placeholder svg {
+    opacity: 0.6;
+    color: var(--sc-accent);
+}
+
+.sc-card-thumb-placeholder span {
+    font-family: var(--sc-font-mono);
+    font-size: var(--sc-text-xs);
+    line-height: 1.35;
+}
+
+.sc-card-more {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    margin-left: auto;
+    font-size: var(--sc-text-sm);
+    font-weight: 600;
+    color: var(--sc-text-secondary);
+    transition: color 0.15s ease;
+}
+
+.sc-card-more-arrow {
+    display: inline-block;
+    transition: transform 0.2s ease;
+}
+
+.sc-card:hover .sc-card-more {
+    color: var(--sc-accent);
+}
+
+.sc-card:hover .sc-card-more-arrow {
+    transform: translateX(3px);
+}
+
+.sc-link-btn {
+    background: transparent;
+    border: none;
+    color: var(--sc-accent);
+    font-size: var(--sc-text-sm);
+    font-weight: 600;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    cursor: pointer;
+    padding: 0;
+    transition: color 0.15s ease;
+}
+
+.sc-link-btn:hover {
+    color: var(--sc-accent-hover);
+}
+
+.sc-link-btn:focus-visible {
+    outline: 2px solid var(--sc-accent);
+}
+
+.sc-link-btn-sub {
+    background: transparent;
+    border: 1px solid var(--sc-border);
+    color: var(--sc-text-muted);
+    font-size: var(--sc-text-xs);
+    padding: 0.3rem 0.65rem;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.sc-link-btn-sub:hover {
+    color: var(--sc-accent);
+    border-color: var(--sc-accent);
+}
+
+.sc-status-note {
+    font-size: var(--sc-text-sm);
+    color: var(--sc-text-dim);
+    font-family: var(--sc-font-mono);
+}
+
+/* ---------- 3. SKILLS MATRIX ---------- */
+/* Skills Typography Controls — adjust these variables to experiment with text sizes */
+.sc-skills-section {
+    --sc-skill-tab-title-size:     calc(var(--site-font-base) * 1.2);  /* Left tab title (~18px) */
+    --sc-skill-tab-sub-size:       var(--sc-text-sm);                  /* Left tab subtitle (~13.2px) */
+    --sc-skill-panel-title-size:   var(--sc-text-xl);                  /* Right panel main title (~22.5px) */
+    --sc-skill-sublabel-size:      var(--sc-text-sm);                  /* Section labels: SOFTWARE, SKILLS, APPLIED CONTEXT (~13.2px) */
+    --sc-skill-software-pill-size: var(--sc-text-base);                /* Software pills: Blender, Isaac Sim, etc. (15px) */
+    --sc-skill-tag-pill-size:      calc(var(--site-font-base) * 0.95); /* Capability keyword pills (~14.25px) */
+    --sc-skill-body-size:          var(--sc-text-base);                /* Applied Context bullets — matches project card overview (15px) */
+}
+
+.sc-skills-workbench {
+    display: grid;
+    grid-template-columns: clamp(305px, 31%, 375px) minmax(0, 1fr);
+    align-items: stretch;
+    gap: 0;
+}
+
+.sc-skill-tabs {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.sc-skill-tab {
+    --sc-tab-accent: var(--sc-accent);
+    position: relative;
+    z-index: 0;
+    flex: 1;
+    justify-content: center;
+    text-align: left;
+    cursor: pointer;
+    opacity: 0.52;
+    background: rgba(244, 236, 226, 0.72);
+    border: 1px solid rgba(42, 31, 20, 0.09);
+    border-radius: var(--sc-radius);
+    padding: 12px 16px;
+    margin-right: 18px;
+    font: inherit;
+    color: var(--sc-text);
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    transition: opacity 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.sc-skill-tab:not(.is-active):hover {
+    opacity: 0.9;
+    background: rgba(255, 255, 255, 0.85);
+    border-color: rgba(42, 31, 20, 0.18);
+    transform: translateX(2px);
+}
+
+.sc-skill-tab:focus-visible {
+    outline: 2px solid var(--sc-accent);
+    outline-offset: 2px;
+    opacity: 1;
+    z-index: 4;
+}
+
+.sc-skill-tab.is-active {
+    opacity: 1;
+    background: var(--sc-surface);
+    border: 1px solid rgba(42, 31, 20, 0.16);
+    border-right-color: transparent;
+    border-radius: var(--sc-radius) 0 0 var(--sc-radius);
+    margin-right: -1px;
+    padding-right: 37px;
+    z-index: 3;
+    transform: translateY(-2px);
+    box-shadow: -6px 16px 32px -8px rgba(42, 31, 20, 0.15), 0 6px 14px -4px rgba(42, 31, 20, 0.08), inset 4px 0 0 var(--sc-tab-accent);
+}
+
+/* Masks the 1px vertical seam border and right-spilling shadow inside the tab height */
+.sc-skill-tab-bridge {
+    display: none;
+}
+
+.sc-skill-tab.is-active .sc-skill-tab-bridge {
+    display: block;
+    position: absolute;
+    top: -18px;
+    bottom: -18px;
+    left: 100%;
+    width: 24px;
+    background: var(--sc-surface);
+    pointer-events: none;
+    z-index: 1;
+}
+
+.sc-skill-tab:first-child.is-active .sc-skill-tab-bridge {
+    top: 0;
+}
+
+.sc-skill-tab:last-child.is-active .sc-skill-tab-bridge {
+    bottom: 0;
+}
+
+/* Concave 14px curved fillets connecting top/bottom tab edges into the stage left edge */
+.sc-skill-tab.is-active::before,
+.sc-skill-tab.is-active::after {
+    content: '';
+    position: absolute;
+    right: 0;
+    width: 15px;
+    height: 15px;
+    pointer-events: none;
+    z-index: 2;
+    background-size: 15px 15px;
+    background-repeat: no-repeat;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='15' height='15' viewBox='0 0 15 15'%3E%3Crect x='14' y='0' width='1' height='15' fill='%23FDFBF9'/%3E%3Cpath d='M14.5 0H15V15H0V14.5H0.5A14 14 0 0 0 14.5 0.5V0Z' fill='%23FFFFFF'/%3E%3Cpath d='M14.5 0V0.5A14 14 0 0 1 0.5 14.5H0' fill='none' stroke='rgba(42,31,20,0.16)' stroke-width='1'/%3E%3C/svg%3E");
+}
+
+.sc-skill-tab.is-active::before {
+    top: -15px;
+}
+
+.sc-skill-tab.is-active::after {
+    bottom: -15px;
+    transform: scaleY(-1);
+}
+
+.sc-skill-tab:first-child.is-active::before,
+.sc-skill-tab:last-child.is-active::after {
+    display: none;
+}
+
+.sc-skill-tab-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.sc-skill-tab-title {
+    font-family: var(--sc-font-heading);
+    font-size: var(--sc-skill-tab-title-size);
+    font-weight: 700;
+    color: var(--sc-text);
+    line-height: 1.25;
+}
+
+.sc-skill-tab:not(.is-active) .sc-skill-tab-title {
+    color: var(--sc-text-secondary);
+}
+
+.sc-skill-tab.is-active .sc-skill-tab-title {
+    color: var(--sc-text);
+}
+
+.sc-skill-tab-signal {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+}
+
+.sc-skill-tab-arrow {
+    width: 15px;
+    height: 15px;
+    color: var(--sc-text-muted);
+    opacity: 0.3;
+    transition: opacity 0.2s ease, transform 0.2s ease, color 0.2s ease;
+}
+
+.sc-skill-tab:not(.is-active):hover .sc-skill-tab-arrow {
+    opacity: 0.72;
+    transform: translateX(2px);
+}
+
+.sc-skill-tab.is-active .sc-skill-tab-arrow {
+    color: var(--sc-tab-accent);
+    opacity: 1;
+    transform: translateX(2px);
+}
+
+.sc-skill-tab-sub {
+    font-size: var(--sc-skill-tab-sub-size);
+    color: var(--sc-text-muted);
+    line-height: 1.45;
+}
+
+.sc-skill-tab-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    width: fit-content;
+    margin-bottom: 2px;
+    padding: 0.18rem 0.62rem;
+    border-radius: 9999px;
+    font-family: var(--sc-font-mono);
+    font-size: calc(var(--site-font-base) * 0.72);
+    font-weight: 600;
+    line-height: 1.25;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #B93829;
+    background: rgba(185, 56, 41, 0.09);
+    border: 1px solid rgba(185, 56, 41, 0.28);
+}
+
+.sc-skill-tab-badge-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background-color: #B93829;
+    box-shadow: 0 0 6px rgba(185, 56, 41, 0.45);
+    flex-shrink: 0;
+}
+
+.sc-skill-stage {
+    background: var(--sc-surface);
+    border: 1px solid rgba(42, 31, 20, 0.16);
+    border-radius: var(--sc-radius);
+    padding: 24px 28px;
+    transform: translateY(-2px);
+    box-shadow: 0 18px 40px -10px rgba(42, 31, 20, 0.15), 0 6px 16px -4px rgba(42, 31, 20, 0.08);
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.sc-skill-stage.is-first-tab-active {
+    border-top-left-radius: 0;
+}
+
+.sc-skill-stage.is-last-tab-active {
+    border-bottom-left-radius: 0;
+}
+
+@keyframes sc-skill-panel-enter {
+    from { opacity: 0; transform: translateY(4px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+.sc-skill-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    height: 100%;
+    animation: sc-skill-panel-enter 0.18s ease;
+}
+
+.sc-skill-panel[hidden] {
+    display: none;
+}
+
+.sc-skill-panel-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--sc-border);
+}
+
+.sc-skill-panel-head > div:first-child {
+    min-width: 0;
+    flex: 1;
+}
+
+.sc-skill-panel-title {
+    font-family: var(--sc-font-heading);
+    font-size: var(--sc-skill-panel-title-size);
+    font-weight: 700;
+    color: var(--sc-text);
+    margin: 0;
+    line-height: 1.25;
+}
+
+.sc-skill-head-software {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 6px;
+    flex-shrink: 0;
+    max-width: 440px;
+}
+
+.sc-skill-sublabel {
+    font-family: var(--sc-font-mono);
+    font-size: var(--sc-skill-sublabel-size);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--sc-accent);
+    white-space: nowrap;
+}
+
+.sc-skill-software-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 7px;
+}
+
+.sc-tech--software {
+    background: var(--sc-surface-elevated);
+    border-color: rgba(196, 101, 58, 0.28);
+    color: var(--sc-text);
+    font-size: var(--sc-skill-software-pill-size);
+    font-weight: 600;
+    padding: 5px 13px;
+}
+
+.sc-skill-section-block {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.sc-skill-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.sc-skill-tags .sc-tech {
+    font-size: var(--sc-skill-tag-pill-size);
+    padding: 5px 12px;
+    color: var(--sc-text-secondary);
+}
+
+.sc-skill-points-wrap {
+    margin-top: auto;
+    padding-top: 14px;
+    border-top: 1px solid var(--sc-border);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.sc-skill-points {
+    margin: 0;
+    padding-left: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    font-size: var(--sc-skill-body-size);
+    color: var(--sc-text-secondary);
+    line-height: 1.6;
+}
+
+.sc-skill-points li::marker {
+    color: var(--sc-accent);
+}
+
+/* ---------- 4. BACKGROUND & TIMELINE ---------- */
+.sc-timeline {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 1.1rem;
+}
+
+.sc-timeline::before {
+    content: '';
+    position: absolute;
+    left: 11px;
+    top: 22px;
+    bottom: 22px;
+    width: 2px;
+    background: var(--sc-border);
+}
+
+.sc-timeline-item {
+    position: relative;
+    padding-left: 2.5rem;
+}
+
+.sc-timeline-dot {
+    position: absolute;
+    left: 4px;
+    top: 1.45rem;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: var(--sc-surface);
+    border: 2px solid var(--sc-accent);
+    z-index: 1;
+}
+
+.sc-timeline-item.is-active .sc-timeline-dot {
+    background: var(--sc-accent-sage);
+    border-color: var(--sc-surface);
+    box-shadow: 0 0 0 3px rgba(94, 138, 110, 0.25);
+}
+
+.sc-timeline-card {
+    background: var(--sc-surface);
+    border: 1px solid var(--sc-border);
+    border-radius: var(--sc-radius-sm);
+    padding: 1.35rem 1.6rem;
+    box-shadow: var(--sc-shadow-sm);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    display: flex;
+    gap: 1.25rem;
+    align-items: flex-start;
+}
+
+.sc-timeline-card:hover {
+    border-color: var(--sc-border-hover);
+    box-shadow: var(--sc-shadow-md);
+}
+
+.sc-timeline-item.is-active .sc-timeline-card {
+    border-color: rgba(94, 138, 110, 0.35);
+    background: linear-gradient(135deg, var(--sc-surface) 0%, rgba(94, 138, 110, 0.04) 100%);
+}
+
+.sc-timeline-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: var(--sc-radius-sm);
+    background: var(--sc-surface-elevated);
+    border: 1px solid var(--sc-border);
+    color: var(--sc-accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.sc-timeline-item.is-active .sc-timeline-icon {
+    background: rgba(94, 138, 110, 0.12);
+    border-color: rgba(94, 138, 110, 0.3);
+    color: var(--sc-accent-sage);
+}
+
+.sc-timeline-body {
+    flex: 1;
+    min-width: 0;
+}
+
+.sc-timeline-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0.5rem 1rem;
+    margin-bottom: 0.45rem;
+}
+
+.sc-timeline-role {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+}
+
+.sc-timeline-title {
+    font-family: var(--sc-font-heading);
+    font-size: var(--sc-text-lg);
+    font-weight: 700;
+    color: var(--sc-text);
+    margin: 0;
+    line-height: 1.3;
+}
+
+.sc-timeline-org {
+    font-size: var(--sc-text-sm);
+    color: var(--sc-text-muted);
+    font-weight: 500;
+}
+
+.sc-timeline-period {
+    font-family: var(--sc-font-mono);
+    font-size: var(--sc-text-xs);
+    font-weight: 600;
+    color: var(--sc-accent);
+    background: var(--sc-surface-elevated);
+    border: 1px solid var(--sc-border);
+    padding: 0.25rem 0.75rem;
+    border-radius: 9999px;
+    white-space: nowrap;
+}
+
+.sc-timeline-item.is-active .sc-timeline-period {
+    color: var(--sc-accent-sage);
+    background: rgba(94, 138, 110, 0.12);
+    border-color: rgba(94, 138, 110, 0.3);
+}
+
+.sc-timeline-desc {
+    font-size: var(--sc-text-base);
+    color: var(--sc-text-secondary);
+    margin: 0;
+    line-height: 1.6;
+}
+
+/* ---------- 5. CONNECT BANNER ---------- */
+.sc-connect {
+    text-align: center;
+}
+
+.sc-connect-inner {
+    max-width: 680px;
+    margin: 0 auto;
+}
+
+.sc-connect h2 {
+    font-family: var(--sc-font-heading);
+    font-size: var(--sc-text-2xl);
+    font-weight: 700;
+    color: var(--sc-text);
+    margin: 0 0 0.75rem;
+}
+
+.sc-connect p {
+    font-size: var(--sc-text-md);
+    color: var(--sc-text-muted);
+    margin: 0 0 2rem;
+}
+
+.sc-connect-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem;
+}
+
+/* ---------- MODALS (SHARED + VIDEO + PROJECT DETAIL) ---------- */
+.sc-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 4000000;
+    align-items: center;
+    justify-content: center;
+    padding: clamp(0.75rem, 2vw, 1.75rem);
+}
+
+#scVideoModal {
+    z-index: 4000010;
+}
+
+.sc-modal.is-open { display: flex; }
+
+.sc-modal-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(42, 31, 20, 0.78);
+    backdrop-filter: blur(8px);
+}
+
+.sc-modal-body {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 900px;
+    background: #000;
+    border-radius: var(--sc-radius);
+    overflow: hidden;
+    box-shadow: 0 25px 60px rgba(42, 31, 20, 0.3);
+    border: 1px solid rgba(42, 31, 20, 0.2);
+}
+
+.sc-modal-close {
+    position: absolute;
+    top: 12px;
+    right: 16px;
+    background: rgba(42, 31, 20, 0.7);
+    border: 1px solid rgba(255,255,255,0.2);
+    color: #fff;
+    font-size: 1.6rem;
+    line-height: 1;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    cursor: pointer;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.sc-modal-close:focus-visible {
+    outline: 2px solid #fff;
+}
+
+.sc-modal-frame {
+    position: relative;
+    padding-bottom: 56.25%;
+    height: 0;
+}
+
+.sc-modal-frame iframe {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+}
+
+/* ---------- PROJECT DETAIL MODAL ---------- */
+@keyframes sc-pmodal-enter {
+    from {
+        opacity: 0;
+        transform: translateY(12px) scale(0.985);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.sc-pmodal-dialog {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: min(1400px, 100%);
+    height: min(91vh, 920px);
+    max-height: 92vh;
+    background: var(--sc-surface);
+    color: var(--sc-text);
+    font-family: var(--sc-font-body);
+    font-size: var(--sc-text-base);
+    line-height: 1.65;
+    border: 1px solid var(--sc-border);
+    border-radius: var(--sc-radius);
+    box-shadow: 0 24px 64px rgba(42, 31, 20, 0.24);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    animation: sc-pmodal-enter 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.sc-pmodal-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding: 1.35rem 2.25rem 1.2rem;
+    background: linear-gradient(180deg, var(--sc-surface-elevated) 0%, var(--sc-surface) 100%);
+    border-bottom: 1px solid var(--sc-border);
+    flex-shrink: 0;
+}
+
+.sc-pmodal-head-content {
+    min-width: 0;
+    flex: 1;
+}
+
+.sc-pmodal-title {
+    font-family: var(--sc-font-heading);
+    font-size: clamp(1.55rem, 2.2vw, 2.15rem);
+    font-weight: 700;
+    color: var(--sc-text);
+    margin: 0;
+    line-height: 1.2;
+    letter-spacing: -0.015em;
+}
+
+.sc-pmodal-close {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    background: var(--sc-surface);
+    border: 1px solid var(--sc-border);
+    color: var(--sc-text-secondary);
+    font-size: 1.55rem;
+    line-height: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    padding: 0;
+    transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+}
+
+.sc-pmodal-close:hover {
+    border-color: var(--sc-accent);
+    color: var(--sc-accent);
+    background: var(--sc-surface-hover);
+}
+
+.sc-pmodal-close:focus-visible {
+    outline: 2px solid var(--sc-accent);
+    outline-offset: 2px;
+}
+
+.sc-pmodal-body {
+    padding: 1.5rem 2.25rem 1.85rem;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.sc-pmodal-body:focus {
+    outline: none;
+}
+
+.sc-pmodal-workspace {
+    display: grid;
+    grid-template-columns: 1.15fr 0.95fr;
+    gap: 1.75rem 2.25rem;
+    align-items: start;
+}
+
+.sc-pmodal-dialog.has-no-media .sc-pmodal-workspace {
+    grid-template-columns: 1fr;
+}
+
+.sc-pmodal-dialog.has-no-media .sc-pmodal-col-left {
+    display: none;
+}
+
+.sc-pmodal-col-left,
+.sc-pmodal-col-right {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    min-width: 0;
+}
+
+.sc-pmodal-meta {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 0.85rem 1.75rem;
+    padding: 1rem 1.4rem;
+    background: var(--sc-surface-elevated);
+    border: 1px solid var(--sc-border);
+    border-radius: var(--site-radius-md, 10px);
+}
+
+.sc-pmodal-meta[hidden],
+.sc-pmodal-overview[hidden],
+.sc-pmodal-media[hidden],
+.sc-pmodal-tech-wrap[hidden],
+.sc-pmodal-nav[hidden] {
+    display: none;
+}
+
+.sc-pmodal-meta-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+}
+
+.sc-pmodal-meta-label {
+    font-family: var(--sc-font-mono);
+    font-size: var(--sc-text-xs);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--sc-text-muted);
+    font-weight: 600;
+}
+
+.sc-pmodal-meta-value {
+    font-size: var(--sc-text-sm);
+    font-weight: 600;
+    color: var(--sc-text);
+    line-height: 1.4;
+}
+
+.sc-pmodal-overview {
+    margin-top: 0.85rem;
+    padding: 0.8rem 1.1rem;
+    background: rgba(255, 255, 255, 0.78);
+    border: 1px solid var(--sc-border);
+    border-left: 3px solid var(--sc-accent);
+    border-radius: var(--sc-radius-sm);
+    max-width: 102ch;
+}
+
+.sc-pmodal-overview .sc-detail-label {
+    margin: 0 0 0.3rem;
+}
+
+.sc-pmodal-overview p {
+    margin: 0;
+    font-size: var(--sc-text-base);
+    color: var(--sc-text-secondary);
+    line-height: 1.62;
+}
+
+.sc-pmodal-overview p + p {
+    margin-top: 0.6rem;
+}
+
+.sc-pmodal-media {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.sc-pmodal-video-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.sc-pmodal-media-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    background: var(--sc-surface-elevated);
+    padding: 6px;
+    border-radius: 12px;
+    border: 1px solid var(--sc-border);
+    box-shadow: var(--sc-shadow-sm);
+    width: fit-content;
+    max-width: 100%;
+}
+
+.sc-pmodal-media-tab {
+    background: transparent;
+    border: 1px solid transparent;
+    color: var(--sc-text-secondary);
+    padding: 8px 16px;
+    border-radius: 8px;
+    font-size: var(--sc-text-sm);
+    font-weight: 600;
+    font-family: inherit;
+    line-height: 1.25;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: color 0.18s ease, background-color 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.sc-pmodal-media-tab:hover {
+    color: var(--sc-accent);
+    background: rgba(255, 255, 255, 0.72);
+}
+
+.sc-pmodal-media-tab.is-active {
+    background: var(--sc-surface);
+    color: var(--sc-accent);
+    border-color: rgba(196, 101, 58, 0.34);
+    box-shadow: 0 2px 6px rgba(42, 31, 20, 0.08);
+}
+
+.sc-pmodal-media-tab:focus-visible {
+    outline: 2px solid var(--sc-accent);
+    outline-offset: 2px;
+}
+
+.sc-pmodal-video-frame {
+    position: relative;
+    padding-bottom: 56.25%;
+    height: 0;
+    border-radius: var(--site-radius-md, 10px);
+    overflow: hidden;
+    background: #1a140f;
+    border: 1px solid var(--sc-border);
+    box-shadow: var(--sc-shadow-sm);
+}
+
+.sc-pmodal-video-frame iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.sc-pmodal-gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1rem;
+}
+
+.sc-pmodal-figure {
+    margin: 0;
+    border: 1px solid var(--sc-border);
+    border-radius: var(--site-radius-md, 10px);
+    overflow: hidden;
+    background: var(--sc-surface-elevated);
+}
+
+.sc-pmodal-figure img {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+}
+
+.sc-pmodal-figure figcaption {
+    padding: 0.65rem 0.9rem;
+    font-size: var(--sc-text-xs);
+    color: var(--sc-text-muted);
+    border-top: 1px solid var(--sc-border);
+}
+
+.sc-pmodal-sections {
+    display: flex;
+    flex-direction: column;
+    gap: 1.4rem;
+}
+
+.sc-pmodal-section {
+    padding-top: 1.35rem;
+    border-top: 1px solid var(--sc-border);
+}
+
+.sc-pmodal-section:first-child {
+    padding-top: 0;
+    border-top: none;
+}
+
+.sc-pmodal-section-title {
+    font-family: var(--sc-font-heading);
+    font-size: var(--sc-text-lg);
+    font-weight: 700;
+    color: var(--sc-text);
+    margin: 0 0 0.75rem;
+    line-height: 1.3;
+}
+
+.sc-pmodal-paragraphs {
+    max-width: 78ch;
+}
+
+.sc-pmodal-paragraphs p {
+    margin: 0 0 0.75rem;
+    font-size: var(--sc-text-base);
+    color: var(--sc-text-secondary);
+    line-height: 1.68;
+}
+
+.sc-pmodal-paragraphs p:last-child {
+    margin-bottom: 0;
+}
+
+.sc-pmodal-steps {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.85rem;
+}
+
+.sc-pmodal-dialog.has-no-media .sc-pmodal-steps:has(> li:nth-child(4)) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.sc-pmodal-dialog.has-no-media .sc-pmodal-steps:not(:has(> li:nth-child(4))):has(> li:nth-child(3)) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.sc-pmodal-step {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0.9rem;
+    align-items: start;
+    padding: 0.95rem 1.1rem;
+    background: var(--sc-surface);
+    border: 1px solid var(--sc-border);
+    border-radius: var(--sc-radius-sm);
+}
+
+.sc-pmodal-step-num {
+    font-family: var(--sc-font-mono);
+    font-size: var(--sc-text-xs);
+    font-weight: 700;
+    color: var(--sc-accent);
+    background: var(--sc-surface-elevated);
+    border: 1px solid var(--sc-border);
+    border-radius: 5px;
+    padding: 0.2rem 0.5rem;
+    line-height: 1.3;
+}
+
+.sc-pmodal-step-title {
+    display: block;
+    font-weight: 600;
+    font-size: var(--sc-text-base);
+    color: var(--sc-text);
+    margin-bottom: 0.2rem;
+}
+
+.sc-pmodal-step-desc {
+    margin: 0;
+    font-size: var(--sc-text-sm);
+    color: var(--sc-text-secondary);
+    line-height: 1.6;
+}
+
+.sc-pmodal-bullets {
+    margin: 0;
+    padding-left: 1.25rem;
+    color: var(--sc-text-secondary);
+    font-size: var(--sc-text-base);
+}
+
+.sc-pmodal-bullets li {
+    margin-bottom: 0.65rem;
+    line-height: 1.6;
+}
+
+.sc-pmodal-bullets li:last-child {
+    margin-bottom: 0;
+}
+
+.sc-pmodal-bullets strong {
+    color: var(--sc-text);
+}
+
+.sc-pmodal-subgrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 0.9rem;
+}
+
+.sc-pmodal-subcard {
+    padding: 1rem 1.15rem;
+    background: var(--sc-surface-elevated);
+    border: 1px solid var(--sc-border);
+    border-radius: var(--sc-radius-sm);
+}
+
+.sc-pmodal-subcard h4 {
+    font-family: var(--sc-font-mono);
+    font-size: var(--sc-text-xs);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--sc-accent);
+    margin: 0 0 0.45rem;
+}
+
+.sc-pmodal-subcard p {
+    margin: 0;
+    font-size: var(--sc-text-sm);
+    color: var(--sc-text-secondary);
+    line-height: 1.55;
+}
+
+.sc-pmodal-specs {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 0.8rem;
+}
+
+.sc-pmodal-spec-item {
+    padding: 0.85rem 1rem;
+    background: var(--sc-surface-elevated);
+    border: 1px solid var(--sc-border);
+    border-radius: var(--sc-radius-sm);
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+}
+
+.sc-pmodal-tech-wrap {
+    padding: 18px 20px;
+    background: var(--sc-surface-elevated);
+    border: 1px solid var(--sc-border);
+    border-left: 3px solid var(--sc-accent);
+    border-radius: var(--site-radius-md, 10px);
+}
+
+.sc-pmodal-tech-wrap .sc-detail-label {
+    font-size: var(--sc-text-sm);
+    letter-spacing: 0.06em;
+    margin: 0 0 12px;
+}
+
+.sc-pmodal-tech {
+    margin-bottom: 0;
+    gap: 9px;
+}
+
+.sc-pmodal-tech .sc-tech {
+    background: var(--sc-surface);
+    border: 1px solid rgba(42, 31, 20, 0.14);
+    padding: 7px 14px;
+    border-radius: 7px;
+    font-size: var(--sc-text-base);
+    font-weight: 500;
+    color: var(--sc-text);
+    line-height: 1.3;
+    box-shadow: 0 1px 2px rgba(42, 31, 20, 0.04);
+}
+
+.sc-pmodal-footer {
+    padding: 1rem 2.25rem;
+    background: var(--sc-surface-elevated);
+    border-top: 1px solid var(--sc-border);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.85rem 1.25rem;
+    flex-shrink: 0;
+}
+
+.sc-pmodal-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.sc-pmodal-actions .sc-btn {
+    padding: 0.55rem 1.1rem;
+    font-size: var(--sc-text-sm);
+}
+
+.sc-pmodal-nav {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-left: auto;
+}
+
+.sc-pmodal-nav-btn {
+    background: var(--sc-surface);
+    border: 1px solid var(--sc-border);
+    color: var(--sc-text-secondary);
+    padding: 0.45rem 0.85rem;
+    border-radius: var(--sc-radius-sm);
+    font-size: var(--sc-text-xs);
+    font-weight: 600;
+    font-family: var(--sc-font-mono);
+    cursor: pointer;
+    transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+}
+
+.sc-pmodal-nav-btn:hover {
+    border-color: var(--sc-accent);
+    color: var(--sc-accent);
+    background: var(--sc-surface-hover);
+}
+
+.sc-pmodal-nav-btn:focus-visible {
+    outline: 2px solid var(--sc-accent);
+    outline-offset: 2px;
+}
+
+.sc-pmodal-counter {
+    font-family: var(--sc-font-mono);
+    font-size: var(--sc-text-xs);
+    color: var(--sc-text-muted);
+    padding: 0 0.25rem;
+}
+
+/* ---------- RESPONSIVE BREAKPOINTS ---------- */
+@media (max-width: 960px) {
+    .sc-hero-grid {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+    }
+    .sc-spotlight-grid {
+        grid-template-columns: 1fr;
+    }
+    .sc-section-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    .sc-skills-workbench {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+    .sc-skill-tabs {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+    .sc-skill-tab,
+    .sc-skill-tab.is-active {
+        margin-right: 0;
+        padding: 14px 16px;
+        border-radius: var(--sc-radius-sm);
+        border-right-color: rgba(42, 31, 20, 0.09);
+    }
+    .sc-skill-tab:not(.is-active):hover {
+        transform: none;
+    }
+    .sc-skill-tab.is-active {
+        border-color: rgba(42, 31, 20, 0.16);
+        box-shadow: inset 4px 0 0 var(--sc-tab-accent), 0 10px 24px -6px rgba(42, 31, 20, 0.14), 0 4px 10px -2px rgba(42, 31, 20, 0.06);
+    }
+    .sc-skill-tab.is-active::before,
+    .sc-skill-tab.is-active::after,
+    .sc-skill-tab.is-active .sc-skill-tab-bridge {
+        display: none;
+    }
+    .sc-skill-stage,
+    .sc-skill-stage.is-first-tab-active,
+    .sc-skill-stage.is-last-tab-active {
+        border-radius: var(--sc-radius);
+        padding: 20px;
+        transform: none;
+        box-shadow: 0 14px 32px -8px rgba(42, 31, 20, 0.14), 0 4px 12px -2px rgba(42, 31, 20, 0.06);
+    }
+    .sc-hero-visual {
+        order: -1;
+    }
+    .sc-profile-wrap {
+        max-width: 320px;
+    }
+    .sc-portrait-img {
+        max-height: 335px;
+    }
+    .sc-pmodal-dialog {
+        height: auto;
+        max-height: 92vh;
+    }
+    .sc-pmodal-header {
+        padding: 1.25rem 1.5rem 1.1rem;
+    }
+    .sc-pmodal-body {
+        padding: 1.25rem 1.5rem 1.5rem;
+        gap: 1.25rem;
+    }
+    .sc-pmodal-footer {
+        padding: 1rem 1.5rem;
+    }
+    .sc-pmodal-workspace,
+    .sc-pmodal-dialog.has-no-media .sc-pmodal-workspace,
+    .sc-pmodal-dialog.has-no-media .sc-pmodal-steps:has(> li:nth-child(4)),
+    .sc-pmodal-dialog.has-no-media .sc-pmodal-steps:not(:has(> li:nth-child(4))):has(> li:nth-child(3)) {
+        grid-template-columns: 1fr;
+        gap: 1.25rem;
+    }
+}
+
+@media (max-width: 640px) {
+    .showcase-page {
+        padding: 0 0 4rem;
+    }
+    .sc-hero {
+        padding: 2rem 0;
+    }
+    .sc-section-frame {
+        padding: 1.5rem;
+    }
+    .sc-skill-tabs {
+        grid-template-columns: 1fr;
+    }
+    .sc-skill-panel-head {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+    }
+    .sc-skill-head-software {
+        align-items: flex-start;
+        max-width: none;
+    }
+    .sc-skill-software-row {
+        justify-content: flex-start;
+    }
+    .sc-skill-stage,
+    .sc-skill-stage.is-first-tab-active,
+    .sc-skill-stage.is-last-tab-active {
+        padding: 18px;
+    }
+    .sc-card {
+        padding: 1.75rem;
+    }
+    .sc-timeline::before {
+        left: 9px;
+    }
+    .sc-timeline-item {
+        padding-left: 2rem;
+    }
+    .sc-timeline-dot {
+        left: 3px;
+        width: 14px;
+        height: 14px;
+        top: 1.25rem;
+    }
+    .sc-timeline-card {
+        padding: 1.15rem 1.25rem;
+        flex-direction: column;
+        gap: 0.85rem;
+    }
+    .sc-timeline-icon {
+        width: 42px;
+        height: 42px;
+    }
+    .sc-grid {
+        grid-template-columns: 1fr;
+    }
+    .sc-modal {
+        padding: 0.75rem;
+    }
+    .sc-pmodal-dialog {
+        max-height: 92vh;
+    }
+    .sc-pmodal-meta {
+        grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr));
+        padding: 0.9rem 1rem;
+    }
+    .sc-pmodal-header {
+        padding: 1.1rem 1.15rem 1rem;
+    }
+    .sc-pmodal-body {
+        padding: 1.1rem 1.15rem 1.35rem;
+        gap: 1.15rem;
+    }
+    .sc-pmodal-footer {
+        padding: 0.9rem 1.15rem;
+    }
+    .sc-pmodal-step {
+        grid-template-columns: 1fr;
+        gap: 0.45rem;
+    }
+    .sc-pmodal-step-num {
+        width: fit-content;
+    }
+    .sc-pmodal-tech-wrap {
+        padding: 14px 16px;
+    }
+    .sc-pmodal-tech .sc-tech {
+        font-size: var(--sc-text-sm);
+        padding: 6px 12px;
+    }
+    .sc-pmodal-media-tabs {
+        width: 100%;
+    }
+    .sc-pmodal-media-tab {
+        flex: 1 1 auto;
+        text-align: center;
+        padding: 7px 12px;
+    }
+}
+
+/* Accessibility: Respect Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+    .sc-status-dot {
+        animation: none;
+    }
+    .sc-pmodal-dialog,
+    .sc-skill-panel {
+        animation: none !important;
+    }
+    .sc-card, .sc-card-more-arrow, .sc-filter, .sc-btn, .sc-section-frame, .sc-timeline-card, .sc-skill-tab, .sc-skill-tab-arrow, .sc-skill-stage, .sc-pmodal-close, .sc-pmodal-nav-btn, .sc-pmodal-media-tab {
+        transition: none !important;
+        transform: none !important;
+    }
+}
+</style>
+
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    /* ═══════════════════════════════════════════════════════════════════
+       1. DOM & MODAL UTILITIES
+       ═══════════════════════════════════════════════════════════════════ */
+    function el(tag, className, text) {
+        var node = document.createElement(tag);
+        if (className) node.className = className;
+        if (text !== undefined && text !== null) node.textContent = text;
+        return node;
+    }
+
+    function createGithubIcon() {
+        var svgNS = 'http://www.w3.org/2000/svg';
+        var svg = document.createElementNS(svgNS, 'svg');
+        svg.setAttribute('width', '15');
+        svg.setAttribute('height', '15');
+        svg.setAttribute('viewBox', '0 0 24 24');
+        svg.setAttribute('fill', 'currentColor');
+        svg.setAttribute('aria-hidden', 'true');
+        var path = document.createElementNS(svgNS, 'path');
+        path.setAttribute('d', 'M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.1-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2Z');
+        svg.appendChild(path);
+        return svg;
+    }
+
+    function createPlayIcon() {
+        var svgNS = 'http://www.w3.org/2000/svg';
+        var svg = document.createElementNS(svgNS, 'svg');
+        svg.setAttribute('width', '18');
+        svg.setAttribute('height', '18');
+        svg.setAttribute('viewBox', '0 0 24 24');
+        svg.setAttribute('fill', 'currentColor');
+        svg.setAttribute('aria-hidden', 'true');
+        var path = document.createElementNS(svgNS, 'path');
+        path.setAttribute('d', 'M8 5.14v13.72a1 1 0 0 0 1.52.85l10.8-6.86a1 1 0 0 0 0-1.7L9.52 4.29A1 1 0 0 0 8 5.14Z');
+        svg.appendChild(path);
+        return svg;
+    }
+
+    function createFilmIcon() {
+        var svgNS = 'http://www.w3.org/2000/svg';
+        var svg = document.createElementNS(svgNS, 'svg');
+        svg.setAttribute('width', '24');
+        svg.setAttribute('height', '24');
+        svg.setAttribute('viewBox', '0 0 24 24');
+        svg.setAttribute('fill', 'none');
+        svg.setAttribute('stroke', 'currentColor');
+        svg.setAttribute('stroke-width', '1.8');
+        svg.setAttribute('stroke-linecap', 'round');
+        svg.setAttribute('stroke-linejoin', 'round');
+        svg.setAttribute('aria-hidden', 'true');
+        var rect = document.createElementNS(svgNS, 'rect');
+        rect.setAttribute('x', '2');
+        rect.setAttribute('y', '4');
+        rect.setAttribute('width', '20');
+        rect.setAttribute('height', '16');
+        rect.setAttribute('rx', '2');
+        svg.appendChild(rect);
+        var play = document.createElementNS(svgNS, 'path');
+        play.setAttribute('d', 'M10 9l5 3-5 3V9z');
+        svg.appendChild(play);
+        return svg;
+    }
+
+    function syncBodyScrollLock() {
+        var anyOpen = document.querySelector('.sc-modal.is-open') !== null;
+        document.body.style.overflow = anyOpen ? 'hidden' : '';
+    }
+
+    function trapModalFocus(modalEl, e) {
+        if (e.key !== 'Tab' || !modalEl) return;
+        var focusables = Array.prototype.slice.call(
+            modalEl.querySelectorAll('a[href], button:not([disabled]), iframe, [tabindex]:not([tabindex="-1"])')
+        ).filter(function (item) {
+            return item.getClientRects().length > 0 && !item.closest('[hidden]');
+        });
+        if (!focusables.length) return;
+        var first = focusables[0];
+        var last = focusables[focusables.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+            e.preventDefault();
+            last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+            e.preventDefault();
+            first.focus();
+        }
+    }
+
+    /* ═══════════════════════════════════════════════════════════════════
+       2. SINGLE-SOURCE PROJECTS COMPONENT REGISTRY
+       To add a project, append one object to PROJECTS. Both its grid card
+       and pop-up detail modal render automatically from the modules present.
+
+       Core fields:
+         id, category ('physical-ai' | '3d-animation' | 'tooling'),
+         title, cardSummary
+       Optional card overrides:
+         cardBadge, cardTech (defaults to first 4 of techStack),
+         cardVideoLabel, cardLinkLabel, cardStatusNote
+       Optional modal modules (only rendered when defined):
+         overview (string | string[]),
+         meta ([{ label, value }]),
+         videos ([{ label, videoId }]),
+         images ([{ src, alt, caption }]),
+         sections ([{ kicker, title, type, items }]),
+           -> types: 'steps' | 'bullets' | 'grid' | 'paragraphs' | 'specs'
+         techStack (string[]),
+         actions ([{ label, url, icon, primary }]),
+         statusNote (string)
+       ═══════════════════════════════════════════════════════════════════ */
+    var PROJECTS = [
+        {
+            id: 'microduck',
+            category: 'physical-ai',
+            cardBadge: 'WIP',
+            title: 'Pollen Robotics Microduck — CAD to Rigged USD Asset',
+            cardSummary: 'Transforming raw open-source robotics CAD and joint specs into a clean, kinematically rigged OpenUSD asset ready for NVIDIA Omniverse and Isaac Sim.',
+            cardLinkLabel: 'Repo',
+            meta: [
+                { label: 'Category', value: 'Physical AI & Simulation' },
+                { label: 'Status', value: 'Work in Progress' },
+                { label: 'Target Runtime', value: 'NVIDIA Omniverse / Isaac Sim' },
+                { label: 'Pipeline Focus', value: 'CAD → Blender → OpenUSD' }
+            ],
+            overview: [
+                'Converting the open-source Microduck robot from raw STL/CAD engineering files into a clean, kinematically rigged, simulation- and animation-ready OpenUSD asset.'
+            ],
+            sections: [
+                {
+                    kicker: 'Technical Pipeline',
+                    title: 'Step-by-Step Asset Conversion Workflow',
+                    type: 'steps',
+                    items: [
+                        {
+                            title: 'CAD / STL Ingestion',
+                            desc: 'Parsed mathematical joint limits, physics specifications, and raw STL meshes directly from the official Pollen Robotics repository.'
+                        },
+                        {
+                            title: 'Mesh Optimization & Topology',
+                            desc: 'Reconstructed clean quad topology and optimized geometry in Blender for real-time viewport and simulation efficiency.'
+                        },
+                        {
+                            title: 'Kinematic Rigging',
+                            desc: 'Engineered bone hierarchies accurately mapping real robot joint rotations, angular limits, and coordinate axes.'
+                        },
+                        {
+                            title: 'OpenUSD Simulation Target',
+                            desc: 'Formatted hierarchy and transforms for OpenUSD export to integrate cleanly into NVIDIA Omniverse and Isaac Sim pipelines.'
+                        }
+                    ]
+                }
+            ],
+            techStack: ['OpenUSD', 'Blender 3D', 'Kinematic Rigging', 'CAD/STL Conversion', 'Quad Topology'],
+            actions: [
+                { label: 'Official Microduck Repo', url: 'https://github.com/pollen-robotics/microduck', icon: 'github', primary: true }
+            ]
+        },
+
+        {
+            id: 'intrinsic-aic',
+            category: 'physical-ai',
+            cardBadge: 'WIP',
+            title: 'Intrinsic AIC Challenge — Physical AI & Simulation',
+            cardSummary: 'Engineering a simulation, synthetic data, and 3D perception pipeline for precision robotic cable insertion in Intrinsic\'s AI for Industry Challenge (Isaac Lab).',
+            cardLinkLabel: 'Repo',
+            meta: [
+                { label: 'Category', value: 'Physical AI & Spatial Simulation' },
+                { label: 'Status', value: 'Active — Env Audit & SDG Pipeline' },
+                { label: 'Challenge', value: 'AI for Industry Challenge (AIC)' },
+                { label: 'Environment', value: 'NVIDIA Isaac Lab (AIC-Task-v0)' }
+            ],
+            overview: [
+                "Engineering a simulation, synthetic data, and 3D spatial perception pipeline for precision robotic cable insertion in Intrinsic's (Alphabet) AI for Industry Challenge using NVIDIA Isaac Lab."
+            ],
+            sections: [
+                {
+                    kicker: 'CURRENT EXECUTION FOCUS',
+                    title: 'Active Pipeline Stages',
+                    type: 'steps',
+                    items: [
+                        {
+                            title: 'Env Audit & Contract Alignment',
+                            desc: 'Auditing stock AIC-Task-v0 against the 20 Hz evaluation contract — fixing control decimation, 6-D wrist F/T sensing, raw 3-camera RGB feeds, privileged leaks, and insertion-success detection.'
+                        },
+                        {
+                            title: 'Scripted Oracle & Synthetic Data',
+                            desc: 'Building a force-aware state-machine oracle (diff-IK + recovery logic) to generate domain-randomized HDF5 and LeRobot v2.1 demonstration datasets for imitation learning baselines.'
+                        },
+                        {
+                            title: 'Multi-View 3D Spatial Perception',
+                            desc: 'Benchmarking 3D Gaussian Splatting and VGGT across calibrated wrist cameras for 6-D port pose estimation and measuring near-contact vision limits where wrist F/T takes over.'
+                        }
+                    ]
+                }
+            ],
+            techStack: ['NVIDIA Isaac Lab', 'OpenUSD', 'PyTorch', 'LeRobot / HDF5', '3D Gaussian Splatting', 'Force/Torque Sensing'],
+            actions: [
+                { label: 'Intrinsic AIC Repo', url: 'https://github.com/intrinsic-dev/aic', icon: 'github', primary: true }
+            ]
+        },
+
+        {
+            id: 'branch-education',
+            category: '3d-animation',
+            title: 'Branch Education — 3D Explainer Video',
+            cardSummary: 'One-time 3D generalist project for Branch Education—building scene environments, lighting, procedural effects, 3D animations, and final DaVinci Resolve editing around client-provided assets.',
+            cardTech: ['Blender 3D', '3D Animation', 'Procedural Effects', 'DaVinci Resolve'],
+            meta: [
+                { label: 'Category', value: '3D Explainer Video' },
+                { label: 'Role', value: '3D Generalist' },
+                { label: 'Client', value: 'Branch Education' },
+                { label: 'Engagement', value: 'One-Time Project' }
+            ],
+            overview: [
+                'One-time 3D explainer video produced for the Branch Education YouTube channel. Using the client-provided main air-pump asset, script, and audio track, I handled the 3D generalist execution—building the environment, procedural effects, multi-shot animations, renders, and final edit.'
+            ],
+            videos: [
+                { label: '3D Explainer Video', videoId: 'cdaX6dN99Uk' }
+            ],
+            sections: [
+                {
+                    kicker: 'Production Workflow',
+                    title: 'End-to-End 3D Generalist Execution',
+                    type: 'steps',
+                    items: [
+                        {
+                            title: 'Client Assets & Supporting Additions',
+                            desc: 'Worked from the client-provided main air-pump asset, script, and audio—creating supporting models and sourcing online shaders and assets where needed.'
+                        },
+                        {
+                            title: 'Environment, Scale & Lighting Setup',
+                            desc: 'Assembled the full 3D environment with consistent scene scale, imported shaders, and cohesive lighting across shots.'
+                        },
+                        {
+                            title: 'Procedural Effects & Multi-Shot Animation',
+                            desc: 'Built procedural visual effects and animated multiple 3D explainer sequences timed to the narration and script.'
+                        },
+                        {
+                            title: 'Rendering & DaVinci Resolve Post-Production',
+                            desc: 'Rendered all 3D animation shots and completed final video editing and delivery in DaVinci Resolve.'
+                        }
+                    ]
+                }
+            ],
+            techStack: ['Blender 3D', '3D Animation', 'Procedural Effects', 'Lighting & Scene Setup', 'DaVinci Resolve'],
+            actions: [
+                { label: 'Watch on YouTube', url: 'https://youtube.com/shorts/cdaX6dN99Uk?feature=share', primary: false }
+            ]
+        },
+
+        {
+            id: 'biocule',
+            category: '3d-animation',
+            title: 'Biocule — 3D Product Visualization',
+            cardSummary: '3D product visualization for Biocule built in Blender around client-provided tube textures—covering accurate tube modeling, rigging, procedural shading, lighting, and physics simulation.',
+            cardVideoLabel: 'Product Demo',
+            meta: [
+                { label: 'Category', value: '3D Product Visualization' },
+                { label: 'Role', value: 'Freelance 3D Generalist' },
+                { label: 'Client', value: 'Biocule' },
+                { label: 'Scope', value: 'Modeling to Final Render' }
+            ],
+            overview: [
+                'Commercial 3D product visualization video created for Biocule to showcase their tube product.',
+                'Biocule provided the tube texture files, while I created everything else in Blender—including accurate 3D tube modeling, custom deformation rigging, procedural shading, environment and lighting setup, physics simulation, and final animation.'
+            ],
+            videos: [
+                { label: 'Product Visualization', videoId: 'TUD9Y25l-mc' },
+                { label: 'Rigged Tube Model', videoId: 'W7_K_j18F5Q' }
+            ],
+            sections: [
+                {
+                    kicker: 'Production Workflow',
+                    title: 'End-to-End Blender Product Pipeline',
+                    type: 'steps',
+                    items: [
+                        {
+                            title: 'Accurate Tube Modeling, Textures & Shaders',
+                            desc: 'Modeled the product tube in Blender with accurate proportions and clean topology, applied the client-provided tube texture files, and built procedural shaders for realistic surface materials.'
+                        },
+                        {
+                            title: 'Custom Rigging & Physics Simulation',
+                            desc: 'Engineered a custom deformation rig for controlled tube bending and flexing, paired with physics simulations to achieve natural product motion.'
+                        },
+                        {
+                            title: 'Environment & Studio Lighting Setup',
+                            desc: 'Designed the 3D scene environment and configured studio lighting in Blender to frame the product cleanly and highlight surface reflections and packaging details.'
+                        },
+                        {
+                            title: 'Product Animation & Final Rendering',
+                            desc: 'Animated the rigged product and camera sequences, then rendered the final commercial product visualization directly in Blender.'
+                        }
+                    ]
+                }
+            ],
+            techStack: ['Blender 3D', 'Physics Simulation', 'Custom Rigging', 'Procedural Shading', 'UV Unwrapping', 'Environment Setup', 'Lighting'],
+            actions: [
+                { label: 'Watch Main Showcase', url: 'https://youtu.be/TUD9Y25l-mc', primary: false }
+            ]
+        },
+
+        {
+            id: 'hair-loss-explainer',
+            category: '3d-animation',
+            title: 'Hair Loss — 3D Medical Explainer',
+            cardSummary: 'Freelance 3D medical explainer Short created entirely in Blender from client-provided script and audio—covering 3D modeling, shaders, lighting, animation, and camera motions (1.4M+ views).',
+            meta: [
+                { label: 'Category', value: '3D Medical Explainer' },
+                { label: 'Role', value: 'Freelance 3D Generalist' },
+                { label: 'Engagement', value: 'Freelance Project' },
+                { label: 'Reach', value: '1.4M+ Views' }
+            ],
+            overview: [
+                'Freelance 3D medical explainer Short ("Why Hair Loss? Explained with 3D Animation") visualizing how scalp hair follicles produce hair strands and how DHT leads to thinning and follicle loss—reaching 1.4M+ views on YouTube.',
+                'Working solely from the client-provided script and audio track, I built the entire 3D production in Blender—handling modeling, shaders, lighting, animation, and camera motion.'
+            ],
+            videos: [
+                { label: '3D Medical Explainer', videoId: 'o3BcPsTSnUA' }
+            ],
+            sections: [
+                {
+                    kicker: 'Production Workflow',
+                    title: 'End-to-End Blender Medical Explainer',
+                    type: 'steps',
+                    items: [
+                        {
+                            title: 'Script & Audio Visual Breakdown',
+                            desc: 'Worked from the client-provided script and voiceover audio, translating the biological explanation of scalp follicles and DHT-driven hair thinning into clear 3D visual shots.'
+                        },
+                        {
+                            title: 'Custom 3D Modeling & Shaders',
+                            desc: 'Modeled all anatomical and supporting assets from scratch in Blender and authored custom shaders for scalp tissue, follicles, and hair strands.'
+                        },
+                        {
+                            title: 'Scene Composition & Lighting',
+                            desc: 'Set up the 3D scenes and lighting directly in Blender to preserve depth, contrast, and clean visual readability throughout the Short.'
+                        },
+                        {
+                            title: 'Animation, Camera Motion & Rendering',
+                            desc: 'Animated the biological sequences and camera movements synced to the client audio track, and rendered the final 3D explainer video.'
+                        }
+                    ]
+                }
+            ],
+            techStack: ['Blender 3D', '3D Modeling', '3D Animation', 'Custom Shaders', 'Lighting', 'Camera Motion'],
+            actions: [
+                { label: 'Watch on YouTube', url: 'https://youtube.com/shorts/o3BcPsTSnUA?feature=share', primary: false }
+            ]
+        },
+
+        {
+            id: 'drone-animation',
+            category: '3d-animation',
+            title: 'How Drones Fly — 3D Technical Explainer',
+            cardSummary: 'Personal 3D technical explainer Short created end-to-end in Blender—visualizing the physics and mechanics of how drones fly, move, and rotate through custom modeling, shaders, lighting, animation, and camera motions.',
+            meta: [
+                { label: 'Category', value: '3D Technical Explainer' },
+                { label: 'Role', value: 'Solo 3D Creator' },
+                { label: 'Project Type', value: 'Personal Project' },
+                { label: 'Scope', value: 'Concept to Final Video' }
+            ],
+            overview: [
+                'Personal 3D technical explainer Short ("How Drone Fly?") breaking down the physics and mechanics behind how drones fly, move, and rotate.',
+                'Created end-to-end as a solo project—handling everything from concept, script, and visual planning to 3D modeling, shaders, lighting, animation, camera motions, and final rendering in Blender.'
+            ],
+            videos: [
+                { label: '3D Technical Explainer', videoId: 'G8k2qe3i-pI' }
+            ],
+            sections: [
+                {
+                    kicker: 'Production Workflow',
+                    title: 'Solo End-to-End Blender Explainer',
+                    type: 'steps',
+                    items: [
+                        {
+                            title: 'Concept, Script & Visual Planning',
+                            desc: 'Developed the explainer independently from scratch—structuring the narrative and visual shots to explain drone lift, directional movement, and rotation clearly.'
+                        },
+                        {
+                            title: '3D Drone Modeling & Shaders',
+                            desc: 'Modeled the 3D drone and supporting assets in Blender and authored custom shaders for the airframe, rotors, and scene surfaces.'
+                        },
+                        {
+                            title: 'Scene Environment & Lighting Setup',
+                            desc: 'Built the 3D environment and configured lighting in Blender to keep the drone form, rotor motion, and flight mechanics readable across shots.'
+                        },
+                        {
+                            title: 'Flight Animation, Camera Motion & Rendering',
+                            desc: 'Animated the drone flight mechanics and camera movements in Blender, then rendered the complete 3D technical explainer Short.'
+                        }
+                    ]
+                }
+            ],
+            techStack: ['Blender 3D', '3D Modeling', '3D Animation', 'Custom Shaders', 'Lighting', 'Camera Motion'],
+            actions: [
+                { label: 'Watch on YouTube', url: 'https://youtube.com/shorts/G8k2qe3i-pI?feature=share', primary: false }
+            ]
+        },
+
+        /* Saved for later: Blender Sim-Ready Inspector Extension
+        {
+            id: 'blender-inspector',
+            category: 'tooling',
+            title: 'Blender Sim-Ready Inspector Extension',
+            cardSummary: 'A viewport HUD concept empowering 3D artists to inspect, validate, and author OpenUSD and PhysX simulation metadata directly inside Blender.',
+            cardTech: ['Python API', 'Blender Extension', 'OpenUSD Schemas', 'Sim-Ready'],
+            cardStatusNote: 'Concept & Blueprint',
+            meta: [
+                { label: 'Category', value: 'Tooling & Concepts' },
+                { label: 'Status', value: 'Concept & UX Blueprint Stage' },
+                { label: 'Target DCC', value: 'Blender (Python API)' },
+                { label: 'Target Standard', value: 'OpenUSD / PhysX Schemas' }
+            ],
+            overview: [
+                'A Blender extension concept giving 3D technical artists an intuitive viewport HUD to inspect, verify, and configure simulation-ready asset metadata before exporting to robotics simulators.'
+            ],
+            sections: [
+                {
+                    kicker: 'Architecture Blueprint',
+                    title: 'Problem, Proposed Solution & Workflow Goal',
+                    type: 'grid',
+                    items: [
+                        {
+                            title: 'The Problem',
+                            desc: '3D artists working in Blender lack a unified viewport UI to inspect simulation requirements, creating friction between DCC modeling and OpenUSD/PhysX pipelines.'
+                        },
+                        {
+                            title: 'Proposed Feature Set',
+                            desc: 'Lightweight viewport overlay surfacing physical mass, center of mass, collision shapes / convex hulls, object dimensions, and USD physics schemas.'
+                        },
+                        {
+                            title: 'Workflow Goal',
+                            desc: 'Enable artists to validate sim-ready compliance directly inside Blender prior to pushing assets into NVIDIA Isaac Sim.'
+                        }
+                    ]
+                }
+            ],
+            techStack: ['Python API', 'Blender Extension', 'OpenUSD Schemas', 'Sim-Ready Validation'],
+            statusNote: 'Concept & UX Blueprint Stage'
+        },
+        */
+
+        {
+            id: 'unity-vehicle',
+            category: 'tooling',
+            title: 'Interactive 3D Car App — Unity URP',
+            cardSummary: 'Small personal learning project built in Blender and Unity URP—restructuring a 3D car model, authoring shaders, lighting, and C# interactivity, and packaging a standalone app.',
+            cardTech: ['Unity URP', 'Blender 3D', 'C# Scripting', 'URP Shaders'],
+            meta: [
+                { label: 'Category', value: 'Apps & Tools' },
+                { label: 'Project Type', value: 'Personal Learning Project' },
+                { label: 'Pipeline', value: 'Blender → Unity (URP)' },
+                { label: 'Focus', value: 'Shaders, Scene & C# Interactivity' }
+            ],
+            overview: [
+                'A small personal learning project exploring the asset-to-app workflow from Blender into Unity Universal Render Pipeline (URP).',
+                'Starting from a downloaded 3D car model, I selected and organized the meshes into a clean parent-child hierarchy in Blender, separated materials and built shaders across Blender and Unity URP, configured the environment, lighting, and camera, wrote C# scripts for interactivity, and built the standalone app.'
+            ],
+            videos: [
+                { label: 'Interactive App Demo', videoId: 'uvywJSMqVKo' }
+            ],
+            sections: [
+                {
+                    kicker: 'Project Workflow',
+                    title: 'From Blender Prep to Built Unity App',
+                    type: 'steps',
+                    items: [
+                        {
+                            title: 'Mesh Cleanup & Parent-Child Hierarchy (Blender)',
+                            desc: 'Started from a downloaded 3D car model, selecting appropriate meshes and restructuring them into a clean parent-child hierarchy in Blender.'
+                        },
+                        {
+                            title: 'Material Separation & Unity URP Shaders',
+                            desc: 'Created separate shaders in Blender for clean import and authored additional shaders directly inside Unity URP.'
+                        },
+                        {
+                            title: 'Environment, Lighting & Camera Setup',
+                            desc: 'Configured the Unity URP scene environment, lighting, and camera setup for interactive viewing.'
+                        },
+                        {
+                            title: 'C# Interactivity & App Build',
+                            desc: 'Wrote C# scripts for user interactivity and built the project into a standalone Unity application.'
+                        }
+                    ]
+                }
+            ],
+            techStack: ['Unity URP', 'Blender 3D', 'C# Scripting', 'URP Shaders', 'Scene & Lighting'],
+            actions: [
+                { label: 'Watch on YouTube', url: 'https://youtu.be/uvywJSMqVKo', primary: false }
+            ]
+        }
+    ];
+
+    var PROJECTS_BY_ID = {};
+    PROJECTS.forEach(function (proj) {
+        PROJECTS_BY_ID[proj.id] = proj;
+    });
+
+    /* ═══════════════════════════════════════════════════════════════════
+       3. REUSABLE PROJECT CARD COMPONENT & CATEGORY FILTERING
+       ═══════════════════════════════════════════════════════════════════ */
+    var projectsGrid = document.getElementById('scProjectsGrid');
+    var filterTabs = document.querySelectorAll('.sc-filter');
+
+    function buildProjectCard(project) {
+        var article = el('article', 'sc-card sc-project-item');
+        article.setAttribute('data-category', project.category);
+        article.setAttribute('data-project-id', project.id);
+
+        var hasVideos = Array.isArray(project.videos) && project.videos.length > 0;
+        var hasActions = Array.isArray(project.actions) && project.actions.length > 0;
+
+        // Top 16:9 video thumbnail (or subtle pending frame for 3D Animation drafts)
+        if (hasVideos) {
+            var primaryVideo = project.videos[0];
+            var thumbBtn = el('button', 'sc-card-thumb sc-video-trigger');
+            thumbBtn.type = 'button';
+            thumbBtn.setAttribute('data-video-id', primaryVideo.videoId);
+            thumbBtn.setAttribute('aria-label', 'Play ' + (primaryVideo.label || project.title));
+
+            var thumbImg = document.createElement('img');
+            thumbImg.src = 'https://i.ytimg.com/vi/' + encodeURIComponent(primaryVideo.videoId) + '/hqdefault.jpg';
+            thumbImg.alt = project.title + ' video thumbnail';
+            thumbImg.loading = 'lazy';
+            thumbBtn.appendChild(thumbImg);
+
+            var playBadge = el('span', 'sc-card-thumb-play');
+            playBadge.setAttribute('aria-hidden', 'true');
+            playBadge.appendChild(createPlayIcon());
+            thumbBtn.appendChild(playBadge);
+
+            if (project.videos.length > 1) {
+                thumbBtn.appendChild(el('span', 'sc-card-thumb-count', project.videos.length + ' Videos'));
+            }
+            article.appendChild(thumbBtn);
+        } else if (project.category === '3d-animation') {
+            var placeholder = el('div', 'sc-card-thumb-placeholder');
+            placeholder.setAttribute('aria-hidden', 'true');
+            placeholder.appendChild(createFilmIcon());
+            var pendingLabel = project.id === 'hair-loss-explainer'
+                ? '1.4M+ Views · Video Link Pending'
+                : 'Video Thumbnail Pending';
+            placeholder.appendChild(el('span', '', pendingLabel));
+            article.appendChild(placeholder);
+        }
+
+        // Optional status badge row above title (e.g. WIP on in-progress projects)
+        if (project.cardBadge) {
+            var topRow = el('div', 'sc-card-top');
+            var badge = el('span', 'sc-badge sc-badge-wip');
+            var dot = el('span', 'sc-status-dot sc-status-dot--wip');
+            dot.setAttribute('aria-hidden', 'true');
+            badge.appendChild(dot);
+            badge.appendChild(document.createTextNode(project.cardBadge));
+            topRow.appendChild(badge);
+            article.appendChild(topRow);
+        }
+
+        // Title + full-card accessible open button
+        var titleHeading = el('h3', 'sc-card-title');
+        var openTrigger = el('button', 'sc-card-open-trigger', project.title);
+        openTrigger.type = 'button';
+        openTrigger.setAttribute('data-project-id', project.id);
+        titleHeading.appendChild(openTrigger);
+        article.appendChild(titleHeading);
+
+        // Concise summary
+        if (project.cardSummary) {
+            article.appendChild(el('p', 'sc-card-desc', project.cardSummary));
+        }
+
+        // Concise tech stack pills (up to 4)
+        var cardTags = Array.isArray(project.cardTech) && project.cardTech.length
+            ? project.cardTech
+            : (Array.isArray(project.techStack) ? project.techStack.slice(0, 4) : []);
+        if (cardTags.length) {
+            var techRow = el('div', 'sc-tech-row');
+            cardTags.forEach(function (tag) {
+                techRow.appendChild(el('span', 'sc-tech', tag));
+            });
+            article.appendChild(techRow);
+        }
+
+        // Card footer (auto-adapts to videos, external links, or status note)
+        var foot = el('div', 'sc-card-foot');
+
+        if (hasVideos) {
+            var videoBtn = el('button', 'sc-link-btn sc-video-trigger', '\u25B6 ' + (project.cardVideoLabel || 'Watch Demo'));
+            videoBtn.type = 'button';
+            videoBtn.setAttribute('data-video-id', project.videos[0].videoId);
+            videoBtn.setAttribute('aria-label', 'Watch ' + project.title);
+            foot.appendChild(videoBtn);
+        } else if (hasActions) {
+            var primaryAct = project.actions[0];
+            var linkEl = el('a', 'sc-link-btn');
+            linkEl.href = primaryAct.url;
+            linkEl.target = '_blank';
+            linkEl.rel = 'noopener noreferrer';
+            if (primaryAct.icon === 'github') {
+                linkEl.appendChild(createGithubIcon());
+            }
+            linkEl.appendChild(document.createTextNode(project.cardLinkLabel || primaryAct.label));
+            foot.appendChild(linkEl);
+        } else if (project.cardStatusNote || project.statusNote) {
+            foot.appendChild(el('span', 'sc-status-note', project.cardStatusNote || project.statusNote));
+        }
+
+        var moreCue = el('span', 'sc-card-more', 'View Details ');
+        moreCue.setAttribute('aria-hidden', 'true');
+        moreCue.appendChild(el('span', 'sc-card-more-arrow', '\u2192'));
+        foot.appendChild(moreCue);
+        article.appendChild(foot);
+
+        return article;
+    }
+
+    function renderProjectCards() {
+        if (!projectsGrid) return;
+        projectsGrid.innerHTML = '';
+        var frag = document.createDocumentFragment();
+        PROJECTS.forEach(function (proj) {
+            frag.appendChild(buildProjectCard(proj));
+        });
+        projectsGrid.appendChild(frag);
+    }
+
+    function updateCategoryCounts() {
+        var counts = {};
+        PROJECTS.forEach(function (proj) {
+            counts[proj.category] = (counts[proj.category] || 0) + 1;
+        });
+        filterTabs.forEach(function (tab) {
+            var cat = tab.getAttribute('data-filter');
+            var countEl = tab.querySelector('.sc-filter-count');
+            if (countEl && Object.prototype.hasOwnProperty.call(counts, cat)) {
+                countEl.textContent = String(counts[cat]);
+            }
+        });
+    }
+
+    renderProjectCards();
+    updateCategoryCounts();
+    var projectCards = projectsGrid ? projectsGrid.querySelectorAll('.sc-project-item') : document.querySelectorAll('.sc-project-item');
+
+    function applyCategoryFilter(category) {
+        projectCards.forEach(function (card) {
+            if (card.getAttribute('data-category') === category) {
+                card.style.display = '';
+                card.style.opacity = '0';
+                setTimeout(function () {
+                    card.style.transition = 'opacity 0.25s ease';
+                    card.style.opacity = '1';
+                }, 10);
+            } else {
+                card.style.display = 'none';
+            }
+        });
+    }
+
+    var initialTab = document.querySelector('.sc-filter.active');
+    if (initialTab) {
+        applyCategoryFilter(initialTab.getAttribute('data-filter'));
+    }
+
+    filterTabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+            filterTabs.forEach(function (t) {
+                t.classList.remove('active');
+                t.setAttribute('aria-selected', 'false');
+            });
+            this.classList.add('active');
+            this.setAttribute('aria-selected', 'true');
+
+            var filter = this.getAttribute('data-filter');
+            applyCategoryFilter(filter);
+        });
+    });
+
+    /* ═══════════════════════════════════════════════════════════════════
+       4. MODULAR PROJECT DETAIL MODAL COMPONENT
+       ═══════════════════════════════════════════════════════════════════ */
+    var pModal = document.getElementById('scProjectModal');
+    var pModalDialog = pModal ? pModal.querySelector('.sc-pmodal-dialog') : null;
+    var pModalBody = document.getElementById('scPModalBody');
+    var pModalTitle = document.getElementById('scPModalTitle');
+    var pModalMeta = document.getElementById('scPModalMeta');
+    var pModalOverview = document.getElementById('scPModalOverview');
+    var pModalColLeft = document.getElementById('scPModalColLeft');
+    var pModalColRight = document.getElementById('scPModalColRight');
+    var pModalMedia = document.getElementById('scPModalMedia');
+    var pModalSections = document.getElementById('scPModalSections');
+    var pModalTechWrap = document.getElementById('scPModalTechWrap');
+    var pModalTech = document.getElementById('scPModalTech');
+    var pModalActions = document.getElementById('scPModalActions');
+    var pModalNav = document.getElementById('scPModalNav');
+    var pModalPrev = document.getElementById('scPModalPrev');
+    var pModalNext = document.getElementById('scPModalNext');
+    var pModalCounter = document.getElementById('scPModalCounter');
+    var pModalCloseBtn = pModal ? pModal.querySelector('.sc-pmodal-close') : null;
+
+    var activeProjectId = null;
+    var lastProjectTrigger = null;
+
+    function getVisibleProjectIds() {
+        var visibleIds = [];
+        projectCards.forEach(function (card) {
+            if (card.style.display !== 'none') {
+                var id = card.getAttribute('data-project-id');
+                if (id && PROJECTS_BY_ID[id]) visibleIds.push(id);
+            }
+        });
+        return visibleIds.length ? visibleIds : PROJECTS.map(function (p) { return p.id; });
+    }
+
+    function renderMediaBlock(project) {
+        pModalMedia.innerHTML = '';
+        var hasVideos = Array.isArray(project.videos) && project.videos.length > 0;
+        var hasImages = Array.isArray(project.images) && project.images.length > 0;
+
+        if (!hasVideos && !hasImages) {
+            pModalMedia.hidden = true;
+            return;
+        }
+
+        pModalMedia.hidden = false;
+
+        if (hasVideos) {
+            var videoWrap = el('div', 'sc-pmodal-video-wrap');
+            var iframeEl = document.createElement('iframe');
+            iframeEl.setAttribute('frameborder', '0');
+            iframeEl.setAttribute('allow', 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture');
+            iframeEl.setAttribute('allowfullscreen', '');
+
+            function loadVideo(video) {
+                iframeEl.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(video.videoId) + '?rel=0';
+                iframeEl.title = (project.title || 'Project') + ' — ' + (video.label || 'Video');
+            }
+
+            if (project.videos.length > 1) {
+                var tabBar = el('div', 'sc-pmodal-media-tabs');
+                tabBar.setAttribute('role', 'tablist');
+                tabBar.setAttribute('aria-label', 'Project video demonstrations');
+
+                project.videos.forEach(function (video, idx) {
+                    var tabBtn = el('button', 'sc-pmodal-media-tab' + (idx === 0 ? ' is-active' : ''), video.label);
+                    tabBtn.type = 'button';
+                    tabBtn.setAttribute('role', 'tab');
+                    tabBtn.setAttribute('aria-selected', idx === 0 ? 'true' : 'false');
+                    tabBtn.addEventListener('click', function () {
+                        tabBar.querySelectorAll('.sc-pmodal-media-tab').forEach(function (btn) {
+                            btn.classList.remove('is-active');
+                            btn.setAttribute('aria-selected', 'false');
+                        });
+                        tabBtn.classList.add('is-active');
+                        tabBtn.setAttribute('aria-selected', 'true');
+                        loadVideo(video);
+                    });
+                    tabBar.appendChild(tabBtn);
+                });
+                videoWrap.appendChild(tabBar);
+            }
+
+            var frame = el('div', 'sc-pmodal-video-frame');
+            loadVideo(project.videos[0]);
+            frame.appendChild(iframeEl);
+            videoWrap.appendChild(frame);
+            pModalMedia.appendChild(videoWrap);
+        }
+
+        if (hasImages) {
+            var gallery = el('div', 'sc-pmodal-gallery');
+            project.images.forEach(function (img) {
+                var fig = el('figure', 'sc-pmodal-figure');
+                var imgNode = document.createElement('img');
+                imgNode.src = img.src;
+                imgNode.alt = img.alt || project.title || 'Project image';
+                imgNode.loading = 'lazy';
+                imgNode.addEventListener('load', function () {
+                    if (pModal && pModal.classList.contains('is-open')) {
+                        syncTechPlacement();
+                    }
+                });
+                fig.appendChild(imgNode);
+                if (img.caption) {
+                    fig.appendChild(el('figcaption', '', img.caption));
+                }
+                gallery.appendChild(fig);
+            });
+            pModalMedia.appendChild(gallery);
+        }
+    }
+
+    var SECTION_RENDERERS = {
+        steps: function (items) {
+            var ol = el('ol', 'sc-pmodal-steps');
+            items.forEach(function (step, idx) {
+                var li = el('li', 'sc-pmodal-step');
+                var num = (idx + 1 < 10 ? '0' : '') + (idx + 1);
+                li.appendChild(el('span', 'sc-pmodal-step-num', num));
+                var content = el('div', '');
+                if (step.title) content.appendChild(el('span', 'sc-pmodal-step-title', step.title));
+                if (step.desc) content.appendChild(el('p', 'sc-pmodal-step-desc', step.desc));
+                li.appendChild(content);
+                ol.appendChild(li);
+            });
+            return ol;
+        },
+        bullets: function (items) {
+            var ul = el('ul', 'sc-pmodal-bullets');
+            items.forEach(function (item) {
+                var li = el('li', '');
+                if (typeof item === 'string') {
+                    li.textContent = item;
+                } else {
+                    if (item.lead) li.appendChild(el('strong', '', item.lead + ' '));
+                    if (item.text) li.appendChild(document.createTextNode(item.text));
+                }
+                ul.appendChild(li);
+            });
+            return ul;
+        },
+        grid: function (items) {
+            var subgrid = el('div', 'sc-pmodal-subgrid');
+            items.forEach(function (card) {
+                var subcard = el('div', 'sc-pmodal-subcard');
+                if (card.title) subcard.appendChild(el('h4', '', card.title));
+                if (card.desc) subcard.appendChild(el('p', '', card.desc));
+                subgrid.appendChild(subcard);
+            });
+            return subgrid;
+        },
+        paragraphs: function (items) {
+            var paraWrap = el('div', 'sc-pmodal-paragraphs');
+            items.forEach(function (txt) {
+                paraWrap.appendChild(el('p', '', txt));
+            });
+            return paraWrap;
+        },
+        specs: function (items) {
+            var specGrid = el('div', 'sc-pmodal-specs');
+            items.forEach(function (spec) {
+                var item = el('div', 'sc-pmodal-spec-item');
+                if (spec.label) item.appendChild(el('span', 'sc-pmodal-meta-label', spec.label));
+                if (spec.value) item.appendChild(el('span', 'sc-pmodal-meta-value', spec.value));
+                specGrid.appendChild(item);
+            });
+            return specGrid;
+        }
+    };
+
+    function renderProjectSections(sections) {
+        pModalSections.innerHTML = '';
+        if (!Array.isArray(sections) || !sections.length) return;
+
+        sections.forEach(function (sec) {
+            var renderer = SECTION_RENDERERS[sec.type];
+            if (!renderer || !Array.isArray(sec.items) || !sec.items.length) return;
+
+            var secEl = el('section', 'sc-pmodal-section');
+            if (sec.kicker) secEl.appendChild(el('div', 'sc-detail-label', sec.kicker));
+            if (sec.title) secEl.appendChild(el('h3', 'sc-pmodal-section-title', sec.title));
+            secEl.appendChild(renderer(sec.items));
+            pModalSections.appendChild(secEl);
+        });
+    }
+
+    function renderProjectModal(projectId) {
+        var project = PROJECTS_BY_ID[projectId];
+        if (!project || !pModal) return false;
+        activeProjectId = projectId;
+
+        // Title & Header Overview
+        pModalTitle.textContent = project.title || '';
+
+        pModalOverview.innerHTML = '';
+        var overviewParagraphs = Array.isArray(project.overview)
+            ? project.overview
+            : (project.overview ? [project.overview] : []);
+        if (overviewParagraphs.length) {
+            pModalOverview.hidden = false;
+            pModalOverview.appendChild(el('div', 'sc-detail-label', 'Project Overview'));
+            overviewParagraphs.forEach(function (txt) {
+                pModalOverview.appendChild(el('p', '', txt));
+            });
+        } else {
+            pModalOverview.hidden = true;
+        }
+
+        // Meta Specs Grid
+        pModalMeta.innerHTML = '';
+        if (Array.isArray(project.meta) && project.meta.length) {
+            pModalMeta.hidden = false;
+            project.meta.forEach(function (m) {
+                var item = el('div', 'sc-pmodal-meta-item');
+                item.appendChild(el('span', 'sc-pmodal-meta-label', m.label));
+                item.appendChild(el('span', 'sc-pmodal-meta-value', m.value));
+                pModalMeta.appendChild(item);
+            });
+        } else {
+            pModalMeta.hidden = true;
+        }
+
+        // Media (Videos / Images) & Adaptive Layout Mode
+        var hasMedia = (Array.isArray(project.videos) && project.videos.length > 0) ||
+                       (Array.isArray(project.images) && project.images.length > 0);
+        if (pModalDialog) {
+            pModalDialog.classList.toggle('has-media', hasMedia);
+            pModalDialog.classList.toggle('has-no-media', !hasMedia);
+        }
+        renderMediaBlock(project);
+
+        // Structured Breakdown Sections
+        renderProjectSections(project.sections);
+
+        // Tech Stack
+        pModalTech.innerHTML = '';
+        if (Array.isArray(project.techStack) && project.techStack.length) {
+            pModalTechWrap.hidden = false;
+            project.techStack.forEach(function (tech) {
+                pModalTech.appendChild(el('span', 'sc-tech', tech));
+            });
+        } else {
+            pModalTechWrap.hidden = true;
+        }
+
+        if (pModal && pModal.classList.contains('is-open')) {
+            syncTechPlacement();
+        }
+
+        // Footer Actions
+        pModalActions.innerHTML = '';
+        if (Array.isArray(project.actions) && project.actions.length) {
+            project.actions.forEach(function (act) {
+                var a = document.createElement('a');
+                a.href = act.url;
+                a.target = '_blank';
+                a.rel = 'noopener noreferrer';
+                a.className = 'sc-btn ' + (act.primary ? 'sc-btn-primary' : 'sc-btn-outline');
+                if (act.icon === 'github') {
+                    a.appendChild(createGithubIcon());
+                }
+                a.appendChild(document.createTextNode(act.label + ' \u2192'));
+                pModalActions.appendChild(a);
+            });
+        } else if (project.statusNote) {
+            pModalActions.appendChild(el('span', 'sc-status-note', project.statusNote));
+        }
+
+        // Footer Prev/Next Navigation (within active category)
+        var visibleIds = getVisibleProjectIds();
+        var currentIndex = visibleIds.indexOf(projectId);
+        if (visibleIds.length > 1 && currentIndex !== -1) {
+            pModalNav.hidden = false;
+            pModalCounter.textContent = (currentIndex + 1) + ' / ' + visibleIds.length;
+        } else {
+            pModalNav.hidden = true;
+        }
+
+        if (pModalBody) pModalBody.scrollTop = 0;
+        return true;
+    }
+
+    function syncTechPlacement() {
+        if (!pModal || !pModalTechWrap || pModalTechWrap.hidden || !pModalColLeft || !pModalColRight) return;
+
+        var isDesktopTwoCol = pModalDialog &&
+            pModalDialog.classList.contains('has-media') &&
+            window.innerWidth > 960;
+
+        if (!isDesktopTwoCol) {
+            if (pModalTechWrap.parentElement !== pModalColRight) {
+                pModalColRight.appendChild(pModalTechWrap);
+            }
+            return;
+        }
+
+        var mediaH = pModalMedia ? pModalMedia.getBoundingClientRect().height : 0;
+        var sectionsH = pModalSections ? pModalSections.getBoundingClientRect().height : 0;
+        var targetCol = (mediaH > 0 && mediaH + 20 < sectionsH) ? pModalColLeft : pModalColRight;
+
+        if (pModalTechWrap.parentElement !== targetCol) {
+            targetCol.appendChild(pModalTechWrap);
+        }
+    }
+
+    function openProjectModal(projectId, triggerElement) {
+        if (!pModal || !renderProjectModal(projectId)) return;
+        lastProjectTrigger = triggerElement || document.activeElement;
+        pModal.classList.add('is-open');
+        pModal.setAttribute('aria-hidden', 'false');
+        syncTechPlacement();
+        if (typeof window.requestAnimationFrame === 'function') {
+            window.requestAnimationFrame(syncTechPlacement);
+        }
+        syncBodyScrollLock();
+        if (pModalCloseBtn) pModalCloseBtn.focus();
+    }
+
+    window.addEventListener('resize', function () {
+        if (pModal && pModal.classList.contains('is-open')) {
+            syncTechPlacement();
+        }
+    });
+
+    function closeProjectModal() {
+        if (!pModal || !pModal.classList.contains('is-open')) return;
+        pModal.classList.remove('is-open');
+        pModal.setAttribute('aria-hidden', 'true');
+        pModalMedia.querySelectorAll('iframe').forEach(function (frame) {
+            frame.src = '';
+        });
+        activeProjectId = null;
+        syncBodyScrollLock();
+        if (lastProjectTrigger && typeof lastProjectTrigger.focus === 'function') {
+            lastProjectTrigger.focus();
+        }
+    }
+
+    function stepProjectModal(delta) {
+        if (!activeProjectId) return;
+        var visibleIds = getVisibleProjectIds();
+        var idx = visibleIds.indexOf(activeProjectId);
+        if (idx === -1 || visibleIds.length < 2) return;
+        var nextIdx = (idx + delta + visibleIds.length) % visibleIds.length;
+        renderProjectModal(visibleIds[nextIdx]);
+    }
+
+    if (pModal) {
+        pModal.querySelectorAll('[data-pmodal-close]').forEach(function (closer) {
+            closer.addEventListener('click', closeProjectModal);
+        });
+    }
+    if (pModalPrev) pModalPrev.addEventListener('click', function () { stepProjectModal(-1); });
+    if (pModalNext) pModalNext.addEventListener('click', function () { stepProjectModal(1); });
+
+    /* ═══════════════════════════════════════════════════════════════════
+       5. ACCESSIBLE VIDEO MODAL (Quick Card Trigger)
+       ═══════════════════════════════════════════════════════════════════ */
+    var modal = document.getElementById('scVideoModal');
+    var iframe = document.getElementById('scVideoIframe');
+    var closeBtn = modal ? modal.querySelector('.sc-modal-close') : null;
+    var backdrop = modal ? modal.querySelector('.sc-modal-backdrop') : null;
+    var lastFocusedElement = null;
+
+    function openModal(id, triggerElement) {
+        if (!id || !modal || !iframe) return;
+        lastFocusedElement = triggerElement;
+        iframe.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(id) + '?autoplay=1&rel=0';
+        modal.classList.add('is-open');
+        modal.setAttribute('aria-hidden', 'false');
+        syncBodyScrollLock();
+        if (closeBtn) closeBtn.focus();
+    }
+
+    function closeModal() {
+        if (!modal || !modal.classList.contains('is-open')) return;
+        modal.classList.remove('is-open');
+        modal.setAttribute('aria-hidden', 'true');
+        if (iframe) iframe.src = '';
+        syncBodyScrollLock();
+        if (lastFocusedElement && typeof lastFocusedElement.focus === 'function') {
+            lastFocusedElement.focus();
+        }
+    }
+
+    if (closeBtn) closeBtn.addEventListener('click', closeModal);
+    if (backdrop) backdrop.addEventListener('click', closeModal);
+
+    /* ═══════════════════════════════════════════════════════════════════
+       6. SKILLS MASTER-DETAIL TABS
+       ═══════════════════════════════════════════════════════════════════ */
+    var skillTabs = Array.prototype.slice.call(document.querySelectorAll('.sc-skill-tab'));
+    var skillPanels = Array.prototype.slice.call(document.querySelectorAll('.sc-skill-panel'));
+    var skillStage = document.getElementById('scSkillStage');
+
+    function activateSkillTab(targetTab, shouldFocus) {
+        if (!targetTab) return;
+        var targetPanelId = targetTab.getAttribute('aria-controls');
+        var targetIndex = skillTabs.indexOf(targetTab);
+
+        skillTabs.forEach(function (tab) {
+            var isCurrent = tab === targetTab;
+            tab.classList.toggle('is-active', isCurrent);
+            tab.setAttribute('aria-selected', isCurrent ? 'true' : 'false');
+            tab.setAttribute('tabindex', isCurrent ? '0' : '-1');
+        });
+
+        skillPanels.forEach(function (panel) {
+            var isMatch = panel.id === targetPanelId;
+            panel.hidden = !isMatch;
+            panel.classList.toggle('is-active', isMatch);
+        });
+
+        if (skillStage) {
+            skillStage.classList.toggle('is-first-tab-active', targetIndex === 0);
+            skillStage.classList.toggle('is-last-tab-active', targetIndex === skillTabs.length - 1);
+        }
+
+        if (shouldFocus) {
+            targetTab.focus();
+        }
+    }
+
+    if (skillTabs.length && skillPanels.length) {
+        skillTabs.forEach(function (tab, idx) {
+            tab.addEventListener('click', function () {
+                activateSkillTab(tab, false);
+            });
+
+            tab.addEventListener('keydown', function (e) {
+                var nextIdx = null;
+                if (e.key === 'ArrowDown' || e.key === 'ArrowRight') {
+                    nextIdx = (idx + 1) % skillTabs.length;
+                } else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') {
+                    nextIdx = (idx - 1 + skillTabs.length) % skillTabs.length;
+                } else if (e.key === 'Home') {
+                    nextIdx = 0;
+                } else if (e.key === 'End') {
+                    nextIdx = skillTabs.length - 1;
+                }
+
+                if (nextIdx !== null) {
+                    e.preventDefault();
+                    activateSkillTab(skillTabs[nextIdx], true);
+                }
+            });
+        });
+    }
+
+    /* ═══════════════════════════════════════════════════════════════════
+       7. DELEGATED CLICK & KEYBOARD INTERACTIONS
+       ═══════════════════════════════════════════════════════════════════ */
+    document.addEventListener('click', function (e) {
+        var videoBtn = e.target.closest('.sc-video-trigger');
+        if (videoBtn) {
+            e.preventDefault();
+            e.stopPropagation();
+            openModal(videoBtn.getAttribute('data-video-id'), videoBtn);
+            return;
+        }
+
+        var cardBtn = e.target.closest('.sc-card-open-trigger');
+        if (cardBtn) {
+            openProjectModal(cardBtn.getAttribute('data-project-id'), cardBtn);
+            return;
+        }
+
+        var link = e.target.closest('a[href^="#"]');
+        if (!link) return;
+        var href = link.getAttribute('href');
+        if (!href || href === '#' || href.length < 2) return;
+        var targetEl = document.querySelector(href);
+        if (targetEl) {
+            e.preventDefault();
+            targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            if (window.history && window.history.replaceState) {
+                window.history.replaceState(null, null, href);
+            }
+        }
+    });
+
+    document.addEventListener('keydown', function (e) {
+        var videoOpen = modal && modal.classList.contains('is-open');
+        var projectOpen = pModal && pModal.classList.contains('is-open');
+
+        if (e.key === 'Escape') {
+            if (videoOpen) {
+                closeModal();
+            } else if (projectOpen) {
+                closeProjectModal();
+            }
+            return;
+        }
+
+        if (videoOpen) {
+            trapModalFocus(modal, e);
+        } else if (projectOpen) {
+            trapModalFocus(pModalDialog, e);
+        }
+    });
+});
+</script>
+</body>
+</html>
